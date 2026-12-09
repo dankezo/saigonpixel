@@ -1,0 +1,1069 @@
+{
+  "round": 4,
+  "at": 1796356110,
+  "elapsedMin": 27.29,
+  "budgetMin": 90,
+  "pct": 30,
+  "phase": "build",
+  "verdict": "NOT DONE at 30 %: 45 min of look rounds left, stop adding at min 72",
+  "nextRoundAt": 35,
+  "clock": "/home/hatch/workspace/sai-gon-pixel-core/.t0",
+  "kind": "game",
+  "complete": null,
+  "converged": null,
+  "change": 63.343,
+  "lever": null,
+  "levers": {
+    "open": [
+      "figures",
+      "light",
+      "motion",
+      "timing",
+      "focal",
+      "plain",
+      "framing",
+      "sound",
+      "level"
+    ],
+    "spent": [],
+    "worked": {},
+    "kept": false,
+    "reopened": null
+  },
+  "gaps": {
+    "plain": {
+      "gap": 5.266,
+      "text": "one flat region of 24.4 % of the frame (anchor 3.2 %)",
+      "region": "the calm crop, upper-left"
+    },
+    "framing": {
+      "gap": -0.75,
+      "text": "dead dark 8×8 blocks 5 % (anchor 5 %)",
+      "region": "the dark crop, lower-left"
+    },
+    "focal": {
+      "gap": 4,
+      "text": "local contrast 0.00 vs 0.12"
+    },
+    "light": {
+      "gap": 0.793,
+      "text": "far: 10 % of its px carry a normal (under 50 %), its light spans 0.0 stops: the flat parts take one light value",
+      "region": "the far plane"
+    },
+    "figures": {
+      "gap": 1.941,
+      "text": "roof: head lost in 100 % of its 5 sample(s) (colour distance 0.12 to what is behind it); roof: body lost in 100 % of its 5 sample(s) (colour distance 0.11 to what is behind it)"
+    },
+    "motion": {
+      "gap": 1,
+      "text": "far (56 % of the frame) does not move: 0.0 % of its px ever change; play (44 % of the frame) does not move: 0.6 % of its px ever change",
+      "region": "play, far"
+    }
+  },
+  "value": {
+    "now": {
+      "dark": 3.14,
+      "p5": 23.2,
+      "p50": 59,
+      "p95": 77.4,
+      "edge": 7.88
+    },
+    "ref": {
+      "dark": 8.53,
+      "p5": 13.3,
+      "p50": 68.8,
+      "p95": 86.5,
+      "edge": 24.47
+    },
+    "against": "the key generated/desert-courtyard-late-sun",
+    "gated": true,
+    "off": true,
+    "washed": true,
+    "items": [
+      {
+        "id": "dark",
+        "now": 3.1358024691358026,
+        "ref": 8.53330291970803,
+        "gap": 0.5813045960510987,
+        "region": "upper-right",
+        "text": "dark share 3.1 % vs 8.5 % (most in the upper-right: 0 % vs 29 %)"
+      },
+      {
+        "id": "p5",
+        "now": 23.2,
+        "ref": 13.3,
+        "gap": 0.6499999999999997,
+        "region": "upper-right",
+        "text": "L p5 23 vs 13"
+      },
+      {
+        "id": "edge",
+        "now": 7.87783936268491,
+        "ref": 24.468228984552912,
+        "gap": 3.520253490718301,
+        "region": "lower-right",
+        "text": "edge density 7.9 vs 24.5 (thinnest in the lower-right: 7.0 vs 44.9)"
+      }
+    ]
+  },
+  "planes": [
+    {
+      "name": "play",
+      "px": 56580,
+      "share": 43.657407407407405,
+      "sky": false,
+      "normals": 19.752562743018736,
+      "light": 2.4250952788159403,
+      "albedo": 3.8398813490226766,
+      "shadow": 54.24001413927183,
+      "shadowFrom": "shadow"
+    },
+    {
+      "name": "far",
+      "px": 73020,
+      "share": 56.342592592592595,
+      "sky": false,
+      "normals": 10.357436318816763,
+      "light": 0,
+      "albedo": 1.5155505938251375,
+      "shadow": null,
+      "shadowFrom": ""
+    }
+  ],
+  "planeHints": [
+    {
+      "id": "normals",
+      "plane": "far",
+      "gap": 0.7928512736236647,
+      "text": "far: 10 % of its px carry a normal (under 50 %), its light spans 0.0 stops: the flat parts take one light value"
+    },
+    {
+      "id": "painted",
+      "plane": "far",
+      "gap": 0.5103670625500917,
+      "text": "far: its light spans 0.0 stops but its albedo 1.5: the shade looks painted in (darkened albedo, not light)"
+    },
+    {
+      "id": "normals",
+      "plane": "play",
+      "gap": 0.2098974902792506,
+      "text": "play: 20 % of its px carry a normal (under 25 %), its light spans 2.4 stops: the flat parts take one light value"
+    }
+  ],
+  "cover": {
+    "share": 13.9,
+    "pxShare": 0.28,
+    "cols": 16,
+    "rows": 9,
+    "bands": [
+      {
+        "name": "play",
+        "tiles": 64,
+        "alive": 16,
+        "share": 25
+      },
+      {
+        "name": "far",
+        "tiles": 80,
+        "alive": 4,
+        "share": 5
+      }
+    ],
+    "regions": [
+      {
+        "name": "upper-left",
+        "tiles": 15,
+        "alive": 0,
+        "share": 0,
+        "band": "far"
+      },
+      {
+        "name": "upper-centre",
+        "tiles": 18,
+        "alive": 0,
+        "share": 0,
+        "band": "far"
+      },
+      {
+        "name": "upper-right",
+        "tiles": 15,
+        "alive": 0,
+        "share": 0,
+        "band": "far"
+      },
+      {
+        "name": "middle-left",
+        "tiles": 15,
+        "alive": 0,
+        "share": 0,
+        "band": "play, far"
+      },
+      {
+        "name": "centre",
+        "tiles": 18,
+        "alive": 8,
+        "share": 44.4,
+        "band": "play"
+      },
+      {
+        "name": "middle-right",
+        "tiles": 15,
+        "alive": 2,
+        "share": 13.3,
+        "band": "far"
+      },
+      {
+        "name": "lower-left",
+        "tiles": 15,
+        "alive": 0,
+        "share": 0,
+        "band": "play"
+      },
+      {
+        "name": "lower-centre",
+        "tiles": 18,
+        "alive": 5,
+        "share": 27.8,
+        "band": "play"
+      },
+      {
+        "name": "lower-right",
+        "tiles": 15,
+        "alive": 5,
+        "share": 33.3,
+        "band": "play, far"
+      }
+    ],
+    "dead": [
+      {
+        "name": "upper third",
+        "band": "far",
+        "share": 0
+      },
+      {
+        "name": "middle-left",
+        "band": "play, far",
+        "share": 0
+      },
+      {
+        "name": "lower-left",
+        "band": "play",
+        "share": 0
+      }
+    ],
+    "alive": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "frames": 5,
+    "seconds": 2,
+    "moved": false,
+    "meanChangedPx": 97,
+    "pairs": 4,
+    "skipped": 0,
+    "unknownPct": 0,
+    "maxMove": 0
+  },
+  "palettes": [
+    {
+      "name": "saigon",
+      "count": 132
+    }
+  ],
+  "rows": {
+    "repetition": {
+      "on": "albedo",
+      "cells": 4,
+      "share": 0,
+      "shapes": 33,
+      "rows": 0,
+      "ref": 0,
+      "limit": 14,
+      "gap": -1.4,
+      "planes": [
+        {
+          "name": "play",
+          "frame": 43.7,
+          "shapes": 27,
+          "repeated": 0,
+          "share": 0,
+          "rows": 0,
+          "region": ""
+        },
+        {
+          "name": "far",
+          "frame": 56.3,
+          "shapes": 6,
+          "repeated": 0,
+          "share": 0,
+          "rows": 0,
+          "region": ""
+        }
+      ],
+      "byRegion": [
+        {
+          "name": "upper-left",
+          "shapes": 2,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "upper-centre",
+          "shapes": 1,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "upper-right",
+          "shapes": 0,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "middle-left",
+          "shapes": 5,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "centre",
+          "shapes": 11,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "middle-right",
+          "shapes": 0,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "lower-left",
+          "shapes": 4,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "lower-centre",
+          "shapes": 5,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "lower-right",
+          "shapes": 5,
+          "repeated": 0,
+          "share": 0
+        }
+      ],
+      "items": [
+        {
+          "where": "the frame",
+          "share": 0,
+          "shapes": 33,
+          "rows": 0,
+          "gap": -1.4,
+          "text": "the frame: 0 % of its 33 shapes are one silhouette repeated 4 times or more (reference 0 %)"
+        }
+      ]
+    },
+    "objects": {
+      "share": 0,
+      "ref": 3,
+      "offsets": 0,
+      "copies": 0,
+      "flagged": false,
+      "gap": -1,
+      "text": "",
+      "where": "",
+      "groups": []
+    },
+    "regions": {
+      "plan": "/home/hatch/workspace/sai-gon-pixel-core/plan.json",
+      "against": "the key generated/desert-courtyard-late-sun",
+      "view": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "viewWhy": "the scene is one frame",
+      "n": 4,
+      "off": 3,
+      "sheet": "/home/hatch/workspace/sai-gon-pixel-core/shots/rounds/r04/regions.png",
+      "rows": [
+        {
+          "name": "buu-dien-vom",
+          "shape": "buu-dien",
+          "ok": false,
+          "worst": "markSize",
+          "gap": 5,
+          "now": 2,
+          "ref": 21,
+          "hint": "marks are 2 units, the reference 21: make the pattern's cell 10.5x",
+          "box": [
+            0.7,
+            0.2,
+            0.24,
+            0.3
+          ]
+        },
+        {
+          "name": "nha-tho-thap-doi",
+          "shape": "nha-tho-duc-ba",
+          "ok": false,
+          "worst": "markSize",
+          "gap": 1.98,
+          "now": 12.4,
+          "ref": 31.4,
+          "hint": "marks are 12.4 units, the reference 31.4: make the pattern's cell 2.5x",
+          "box": [
+            0.42,
+            0.05,
+            0.22,
+            0.5
+          ]
+        },
+        {
+          "name": "dinh-man-da-tre",
+          "shape": "dinh-doc-lap",
+          "ok": false,
+          "worst": "markSize",
+          "gap": 1.73,
+          "now": 9,
+          "ref": 20.3,
+          "hint": "marks are 9 units, the reference 20.3: make the pattern's cell 2.3x",
+          "box": [
+            0.03,
+            0.15,
+            0.32,
+            0.35
+          ]
+        },
+        {
+          "name": "duong-via-he",
+          "shape": "street",
+          "ok": true,
+          "worst": "markSize",
+          "gap": 0.84,
+          "now": 22.7,
+          "ref": 15.3,
+          "hint": "marks are 22.7 units, the reference 15.3: make the pattern's cell 0.7x",
+          "box": [
+            0,
+            0.65,
+            1,
+            0.35
+          ]
+        }
+      ]
+    },
+    "layout": {
+      "dE": 22.19,
+      "offShare": 72.6,
+      "gap": 2.299,
+      "regions": [
+        {
+          "name": "upper-left",
+          "dE": 22.2,
+          "dL": -15.3,
+          "dC": 15,
+          "off": 93,
+          "now": "#5b97aa",
+          "ref": "#e6ae8a",
+          "how": "darker by 15, bluer"
+        },
+        {
+          "name": "upper-centre",
+          "dE": 23.3,
+          "dL": -17.7,
+          "dC": 13.9,
+          "off": 88,
+          "now": "#6497a7",
+          "ref": "#efb891",
+          "how": "darker by 18, bluer"
+        },
+        {
+          "name": "upper-right",
+          "dE": 25.2,
+          "dL": -1.2,
+          "dC": 13.2,
+          "off": 93,
+          "now": "#5595a9",
+          "ref": "#ac846c",
+          "how": "bluer"
+        },
+        {
+          "name": "middle-left",
+          "dE": 14.4,
+          "dL": 0.1,
+          "dC": 2.9,
+          "off": 50,
+          "now": "#9d896f",
+          "ref": "#ac8169",
+          "how": "greener"
+        },
+        {
+          "name": "centre",
+          "dE": 15.3,
+          "dL": -2.4,
+          "dC": 2.2,
+          "off": 54,
+          "now": "#b88a5e",
+          "ref": "#ca8c61",
+          "how": "greener"
+        },
+        {
+          "name": "middle-right",
+          "dE": 17,
+          "dL": -2.3,
+          "dC": 7.6,
+          "off": 60,
+          "now": "#748382",
+          "ref": "#a67b67",
+          "how": "greener"
+        },
+        {
+          "name": "lower-left",
+          "dE": 23.6,
+          "dL": 1.3,
+          "dC": 2.3,
+          "off": 59,
+          "now": "#5a544d",
+          "ref": "#614c4b",
+          "how": "greener"
+        },
+        {
+          "name": "lower-centre",
+          "dE": 32.1,
+          "dL": -11.1,
+          "dC": 5.9,
+          "off": 80,
+          "now": "#665849",
+          "ref": "#a36b49",
+          "how": "darker by 11, greener"
+        },
+        {
+          "name": "lower-right",
+          "dE": 26.9,
+          "dL": -14.2,
+          "dC": 8.3,
+          "off": 76,
+          "now": "#3d4655",
+          "ref": "#8b6252",
+          "how": "darker by 14, bluer"
+        }
+      ]
+    },
+    "farBand": {
+      "px": 73020,
+      "share": 56.3,
+      "now": {
+        "p10": 59,
+        "p50": 59,
+        "p90": 65.1,
+        "spread": 12.7
+      },
+      "ref": {
+        "p10": 30.8,
+        "p50": 77.4,
+        "p90": 86.4,
+        "spread": 72.7
+      },
+      "gap": 3.029,
+      "text": "the far band (56 % of the frame) is flatter than the reference: its values span 13 against 73, its darks sit at L 59 against 31"
+    },
+    "mid": {
+      "now": 6.780864197530864,
+      "ref": 19.77874087591241,
+      "gap": 0.878,
+      "text": "mid values 7 % of the frame vs 20 %: the half-tones are missing (shade that is neither ink nor lit)"
+    },
+    "keyMotion": {
+      "samples": 3,
+      "staticPx": 129600,
+      "staticShare": 100,
+      "changed": 0,
+      "mean": 0,
+      "region": "",
+      "byRegion": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verdict": "still",
+      "gap": -0.01,
+      "claimed": false,
+      "view": "sun",
+      "text": "the key is still: 0.0 % of the static px change in the sun view over 2 s"
+    },
+    "mass": {
+      "pxShare": 0.28,
+      "masses": [
+        {
+          "name": "play",
+          "frame": 43.7,
+          "moved": 0.63,
+          "soft": 0,
+          "travel": 0,
+          "away": 0.1,
+          "verdict": "static",
+          "stillest": "middle-left",
+          "stillestMoved": 0
+        },
+        {
+          "name": "far",
+          "frame": 56.3,
+          "moved": 0,
+          "soft": 0,
+          "travel": 0,
+          "away": 0,
+          "verdict": "static",
+          "stillest": "upper-left",
+          "stillestMoved": 0
+        }
+      ],
+      "gap": 1,
+      "text": "far (56 % of the frame) does not move: 0.0 % of its px ever change; play (44 % of the frame) does not move: 0.6 % of its px ever change"
+    },
+    "figureClip": {
+      "samples": 5,
+      "gap": 1.941,
+      "figures": [
+        {
+          "name": "roof",
+          "seen": 5,
+          "off": 0,
+          "exact": false,
+          "partsFrom": "bands",
+          "states": [
+            {
+              "state": "all",
+              "n": 5,
+              "parts": {
+                "head": {
+                  "lost": 1,
+                  "contrast": 0.12,
+                  "px": 5034
+                },
+                "body": {
+                  "lost": 1,
+                  "contrast": 0.11,
+                  "px": 9582
+                },
+                "legs": {
+                  "lost": 0,
+                  "contrast": 0.26,
+                  "px": 12281
+                }
+              },
+              "issues": {},
+              "face": 0,
+              "hidden": 0,
+              "problems": [
+                "head lost in 100 % of its 5 sample(s) (colour distance 0.12 to what is behind it)",
+                "body lost in 100 % of its 5 sample(s) (colour distance 0.11 to what is behind it)"
+              ]
+            }
+          ]
+        }
+      ],
+      "problems": [
+        "roof: head lost in 100 % of its 5 sample(s) (colour distance 0.12 to what is behind it)",
+        "roof: body lost in 100 % of its 5 sample(s) (colour distance 0.11 to what is behind it)"
+      ]
+    }
+  },
+  "repeat": null,
+  "captureAt": 72,
+  "capture": {
+    "sec": null,
+    "estimate": false,
+    "fresh": null,
+    "file": null
+  },
+  "hud": false,
+  "anchor": {
+    "file": "/home/hatch/.agents/skills/pixelcore/assets/gallery/source/daylight-fog-layers.png",
+    "name": "source/daylight-fog-layers",
+    "why": "from --anchor",
+    "scale": "native px",
+    "width": 640,
+    "height": 360
+  },
+  "photo": null,
+  "key": {
+    "file": "/home/hatch/.agents/skills/pixelcore/assets/gallery/generated/desert-courtyard-late-sun.png",
+    "name": "generated/desert-courtyard-late-sun"
+  },
+  "frame": {
+    "width": 480,
+    "height": 270
+  },
+  "zoom": {
+    "sheet": 1,
+    "crops": 4
+  },
+  "crops": [
+    {
+      "label": "now busy 1 @180,85",
+      "x": 180,
+      "y": 85,
+      "w": 60,
+      "h": 34,
+      "edges": 0.6063725490196078,
+      "lum": 0.5543483237425486,
+      "dark": 0,
+      "black": 0
+    },
+    {
+      "label": "now busy 2 @60,119",
+      "x": 60,
+      "y": 119,
+      "w": 60,
+      "h": 34,
+      "edges": 0.45098039215686275,
+      "lum": 0.5182012057260555,
+      "dark": 0.0029411764705882353,
+      "black": 0
+    },
+    {
+      "label": "now calm @0,0",
+      "x": 0,
+      "y": 0,
+      "w": 60,
+      "h": 34,
+      "edges": 0,
+      "lum": 0.5466078519821167,
+      "dark": 0,
+      "black": 0
+    },
+    {
+      "label": "now dark @0,221",
+      "x": 0,
+      "y": 221,
+      "w": 60,
+      "h": 34,
+      "edges": 0.0004901960784313725,
+      "lum": 0.11583275654736687,
+      "dark": 0.9117647058823529,
+      "black": 0
+    },
+    {
+      "label": "now roof",
+      "x": 60,
+      "y": 52,
+      "w": 240,
+      "h": 167
+    }
+  ],
+  "anchorCrops": [
+    {
+      "label": "anchor busy 1",
+      "x": 360,
+      "y": 255,
+      "w": 60,
+      "h": 34,
+      "edges": 0.6098039215686275,
+      "lum": 0.22952383376438829,
+      "dark": 0.12549019607843137,
+      "black": 0
+    },
+    {
+      "label": "anchor busy 2",
+      "x": 270,
+      "y": 255,
+      "w": 60,
+      "h": 34,
+      "edges": 0.5965686274509804,
+      "lum": 0.21864642166696927,
+      "dark": 0.21519607843137256,
+      "black": 0
+    },
+    {
+      "label": "anchor calm",
+      "x": 570,
+      "y": 85,
+      "w": 60,
+      "h": 34,
+      "edges": 0.018137254901960786,
+      "lum": 0.5564244987917881,
+      "dark": 0,
+      "black": 0
+    },
+    {
+      "label": "anchor dark",
+      "x": 180,
+      "y": 0,
+      "w": 60,
+      "h": 34,
+      "edges": 0,
+      "lum": 0.1310839205980301,
+      "dark": 1,
+      "black": 0
+    }
+  ],
+  "boxes": [
+    {
+      "name": "roof",
+      "x": 60,
+      "y": 52,
+      "w": 240,
+      "h": 167,
+      "vx": 60,
+      "vy": 52
+    }
+  ],
+  "figures": [
+    {
+      "name": "roof",
+      "ok": true,
+      "problems": [],
+      "edge": 0.9020758122743683,
+      "sep": 0.0964854901960785,
+      "range": 0.28647215686274513,
+      "h": 167,
+      "off": false,
+      "px": 0
+    }
+  ],
+  "lightStats": {
+    "dropped": 0,
+    "candidates": 1,
+    "budget": 12,
+    "inSolid": 0,
+    "ceiling": 0,
+    "cookie": 0,
+    "drift": 0
+  },
+  "lightRange": {
+    "range": 2.5288275237679287,
+    "share": 0.17327945027134192,
+    "p10": 0.27286678552627563,
+    "p90": 1.5747209787368774,
+    "n": 55110,
+    "clipped": 9.370350208673562
+  },
+  "life": {
+    "kits": 2,
+    "active": 0,
+    "reactive": 0,
+    "lights": 0,
+    "particles": 0,
+    "moved": 0,
+    "reacted": 0
+  },
+  "piloted": false,
+  "pageWarnings": [],
+  "numbers": {
+    "flat": {
+      "now": 56.2691020229952,
+      "anchor": 21.12701252236136,
+      "key": 12.700947514106248
+    },
+    "contrast": {
+      "now": 0,
+      "anchor": 0.12317332625389099,
+      "key": 0.32990196347236633
+    },
+    "palette": {
+      "now": 61,
+      "anchor": 62,
+      "key": 14995
+    },
+    "planeDark": {
+      "now": 12.845679012345679,
+      "anchor": 10.585069444444445,
+      "key": 9.210766423357665
+    },
+    "planeMid": {
+      "now": 6.780864197530864,
+      "anchor": 33.1171875,
+      "key": 19.77874087591241
+    },
+    "planeLight": {
+      "now": 80.37345679012346,
+      "anchor": 56.29774305555556,
+      "key": 71.01049270072993
+    },
+    "lumP50": {
+      "now": 0.49254274368286133,
+      "anchor": 0.3712439239025116,
+      "key": 0.5681231617927551
+    },
+    "satP50": {
+      "now": 0.40909090638160706,
+      "anchor": 0.30612245202064514,
+      "key": 0.46408841013908386
+    }
+  },
+  "sheet": "/home/hatch/workspace/sai-gon-pixel-core/shots/rounds/r04/sheet.png",
+  "warnings": [
+    "VALUE STRUCTURE off the key generated/desert-courtyard-late-sun: dark share 3.1 % vs 8.5 % (most in the upper-right: 0 % vs 29 %); L p5 23 vs 13; edge density 7.9 vs 24.5 (thinnest in the lower-right: 7.0 vs 44.9). The frame is washed out: cut the haze and air light on the far planes, lower the ambient, and give the near frame and the darkest materials real darks (light.md). It is the top lever until it closes.",
+    "FLAT PLANE — far: 10 % of its px carry a normal (under 50 %), its light spans 0.0 stops: the flat parts take one light value. Give every surface on it a FORM (a pitched or yawed plane, a round, a ridged or facet modifier: formPlane, formRound, formRidged) so each px carries a normal and the key models it (surfaces.md, light.md).",
+    "PAINTED SHADE? — far: its light spans 0.0 stops but its albedo 1.5: the shade looks painted in (darkened albedo, not light). Keep the local colour in the albedo and let the form's normals, the key and cast shade make the dark side (light.md).",
+    "FLAT PLANE — play: 20 % of its px carry a normal (under 25 %), its light spans 2.4 stops: the flat parts take one light value. Give every surface on it a FORM (a pitched or yawed plane, a round, a ridged or facet modifier: formPlane, formRound, formRidged) so each px carries a normal and the key models it (surfaces.md, light.md).",
+    "LIFE: 14 % of the screen moves at a still camera (under 45 %); static plane(s): far 5 % of 80 tiles; upper third (far): static; middle-left (play, far): static; lower-left (play): static. Kits count what is simulated; this is WHERE nothing moves: give every static plane something that moves in its own layer px (a drift, a bob, a turn, a sway) (life.md §1).",
+    "STILL MASS — far (56 % of the frame) does not move: 0.0 % of its px ever change; play (44 % of the frame) does not move: 0.6 % of its px ever change. Tile cover counts a tile when a few px in it change; a mass moves when its own surface does: slow drift between its rows or bands, marks that travel over it, light that crosses it, all in its own layer px (life.md §1).",
+    "PLAN — plan.json has 42 problem(s), the first: invalid: version is undefined, this loader reads 1. All of them: refkit.mjs plan-check plan.json.",
+    "REGIONS — 3 of 4 named region(s) do not read as the reference's: buu-dien-vom (marks are 2 units, the reference 21: make the pattern's cell 10.5x); nha-tho-thap-doi (marks are 12.4 units, the reference 31.4: make the pattern's cell 2.5x); dinh-man-da-tre (marks are 9 units, the reference 20.3: make the pattern's cell 2.3x). A region can pass every whole-frame number and still be the wrong material: open shots/rounds/r04/regions.png (each at 4x beside the reference's), say what each is made of, fix the worst first.",
+    "LAYOUT off the key generated/desert-courtyard-late-sun: layout dE 22.2, 73 % of the frame off the reference's colour: lower-centre dE 32 (darker by 11, greener; #665849 vs #a36b49); lower-right dE 27 (darker by 14, bluer; #3d4655 vs #8b6252); upper-right dE 25 (bluer; #5595a9 vs #ac846c). The value structure can match while a region is the wrong colour: open the sheet at the regions named and repaint the largest field there toward the reference's colour and shapes.",
+    "FAR BAND — the far band (56 % of the frame) is flatter than the reference: its values span 13 against 73, its darks sit at L 59 against 31. Haze lifts the far planes' darks: keep openings, undersides and the shade side of every form as real darks there (a deeper body step, baked occlusion or key shade on the far layers, a lower haze share), and one or two lit accents (light.md).",
+    "FIGURE OVER THE SAMPLE — roof: head lost in 100 % of its 5 sample(s) (colour distance 0.12 to what is behind it). A figure is judged in every state it shows, not at one moment: step a lost part's ramp off what it passes (a lighter tone on the part, a hue its surroundings do not have: contrastRamp(color, against)) and keep local lights under the level that washes it out (characters.md).",
+    "FIGURE OVER THE SAMPLE — roof: body lost in 100 % of its 5 sample(s) (colour distance 0.11 to what is behind it). A figure is judged in every state it shows, not at one moment: step a lost part's ramp off what it passes (a lighter tone on the part, a hue its surroundings do not have: contrastRamp(color, against)) and keep local lights under the level that washes it out (characters.md)."
+  ],
+  "notes": [],
+  "next": [
+    "LOOK at shots/rounds/r04/sheet.png and shots/rounds/r04/regions.png (the plan's regions at 4x, 3 off), then: round.mjs --note \"…\" \"…\" \"…\" (the 3 biggest differences from the anchor, biggest first, each with where and its lever; they go under round 4 in shots/LOG.md)",
+    "DO: big shapes and light first (process.md §4–5). First working version by min 31–41; then round.mjs --complete.",
+    "TIME: next round ~min 35; final capture from min 72 (time it once: record.mjs … --dry-estimate). Never wait for the clock: spare minutes go to the lever. OPEN: 12 warning(s) this round, first: VALUE STRUCTURE off the key generated/desert-courtyard-late-sun: dark share 3.1 % vs 8.5 % (most in the upper-. CLOCK: started 03:17, read from /home/hatch/workspace/sai-gon-pixel-core/.t0."
+  ]
+}

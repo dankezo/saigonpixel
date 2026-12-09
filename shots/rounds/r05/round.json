@@ -1,0 +1,1108 @@
+{
+  "round": 5,
+  "at": 1796372607,
+  "elapsedMin": 301.65,
+  "budgetMin": 90,
+  "pct": 335,
+  "phase": "over",
+  "verdict": "OVER BUDGET (302/90 min): hand over now",
+  "nextRoundAt": null,
+  "clock": "/home/hatch/workspace/sai-gon-pixel-core/.t0",
+  "kind": "game",
+  "complete": null,
+  "converged": null,
+  "change": 82.879,
+  "lever": null,
+  "levers": {
+    "open": [
+      "figures",
+      "light",
+      "motion",
+      "timing",
+      "focal",
+      "plain",
+      "framing",
+      "sound",
+      "level"
+    ],
+    "spent": [],
+    "worked": {},
+    "kept": false,
+    "reopened": null
+  },
+  "gaps": {
+    "plain": {
+      "gap": 5.939,
+      "text": "one flat region of 27.0 % of the frame (anchor 3.2 %)",
+      "region": "the calm crop, upper-right"
+    },
+    "framing": {
+      "gap": -0.99,
+      "text": "dead dark 8×8 blocks 0 % (anchor 5 %)"
+    },
+    "focal": {
+      "gap": 1.823,
+      "text": "local contrast 0.05 vs 0.12"
+    },
+    "light": {
+      "gap": 1.311,
+      "text": "dark share 0.6 % vs 8.5 % (most in the upper-right: 0 % vs 29 %); L p5 26 vs 13",
+      "region": "upper-right"
+    },
+    "figures": {
+      "gap": 1.941,
+      "text": "hero [idle]: body lost in 100 % of its 5 sample(s) (colour distance 0.07 to what is behind it); hero [idle]: legs lost in 100 % of its 5 sample(s) (colour distance 0.05 to what is behind it); hero [idle]: sits on the same value as its surroundings in 80 % of its 5 sample(s)"
+    },
+    "motion": {
+      "gap": 1,
+      "text": "no life manager: the page has no __px.life (createLife, then window.__px.life = () => life.stats)"
+    }
+  },
+  "value": {
+    "now": {
+      "dark": 0.65,
+      "p5": 26.1,
+      "p50": 59,
+      "p95": 80.4,
+      "edge": 21.03
+    },
+    "ref": {
+      "dark": 8.53,
+      "p5": 13.3,
+      "p50": 68.8,
+      "p95": 86.5,
+      "edge": 24.47
+    },
+    "against": "the key generated/desert-courtyard-late-sun",
+    "gated": true,
+    "off": true,
+    "washed": true,
+    "items": [
+      {
+        "id": "dark",
+        "now": 0.6466049382716049,
+        "ref": 8.53330291970803,
+        "gap": 1.3105642843235286,
+        "region": "upper-right",
+        "text": "dark share 0.6 % vs 8.5 % (most in the upper-right: 0 % vs 29 %)"
+      },
+      {
+        "id": "p5",
+        "now": 26.1,
+        "ref": 13.3,
+        "gap": 1.1333333333333333,
+        "region": "upper-right",
+        "text": "L p5 26 vs 13"
+      },
+      {
+        "id": "edge",
+        "now": 21.033719214210915,
+        "ref": 24.468228984552912,
+        "gap": -0.06422602891549915,
+        "region": "lower-right",
+        "text": "edge density 21.0 vs 24.5 (thinnest in the lower-right: 5.8 vs 44.9)"
+      }
+    ]
+  },
+  "planes": [
+    {
+      "name": "play",
+      "px": 98518,
+      "share": 76.01697530864197,
+      "sky": false,
+      "normals": 3.5567104488519865,
+      "light": 2.0012390053413442,
+      "albedo": 3.8398813490226766,
+      "shadow": 39.8972776548448,
+      "shadowFrom": "shadow"
+    },
+    {
+      "name": "mid",
+      "px": 1616,
+      "share": 1.2469135802469136,
+      "sky": false,
+      "normals": 0,
+      "light": 0,
+      "albedo": 0,
+      "shadow": null,
+      "shadowFrom": ""
+    },
+    {
+      "name": "far",
+      "px": 29466,
+      "share": 22.73611111111111,
+      "sky": false,
+      "normals": 0,
+      "light": 0,
+      "albedo": 1.5155505938251375,
+      "shadow": null,
+      "shadowFrom": ""
+    }
+  ],
+  "planeHints": [
+    {
+      "id": "normals",
+      "plane": "far",
+      "gap": 1,
+      "text": "far: 0 % of its px carry a normal (under 50 %), its light spans 0.0 stops: the flat parts take one light value"
+    },
+    {
+      "id": "normals",
+      "plane": "play",
+      "gap": 0.8577315820459205,
+      "text": "play: 4 % of its px carry a normal (under 25 %), its light spans 2.0 stops: the flat parts take one light value"
+    },
+    {
+      "id": "painted",
+      "plane": "far",
+      "gap": 0.5103670625500917,
+      "text": "far: its light spans 0.0 stops but its albedo 1.5: the shade looks painted in (darkened albedo, not light)"
+    }
+  ],
+  "cover": {
+    "share": 25,
+    "pxShare": 0.66,
+    "cols": 16,
+    "rows": 9,
+    "bands": [
+      {
+        "name": "play",
+        "tiles": 109,
+        "alive": 28,
+        "share": 25.7
+      },
+      {
+        "name": "mid",
+        "tiles": 3,
+        "alive": 2,
+        "share": 66.7
+      },
+      {
+        "name": "far",
+        "tiles": 32,
+        "alive": 6,
+        "share": 18.8
+      }
+    ],
+    "regions": [
+      {
+        "name": "upper-left",
+        "tiles": 15,
+        "alive": 0,
+        "share": 0,
+        "band": "play, far"
+      },
+      {
+        "name": "upper-centre",
+        "tiles": 18,
+        "alive": 2,
+        "share": 11.1,
+        "band": "play, far"
+      },
+      {
+        "name": "upper-right",
+        "tiles": 15,
+        "alive": 7,
+        "share": 46.7,
+        "band": "far, play"
+      },
+      {
+        "name": "middle-left",
+        "tiles": 15,
+        "alive": 0,
+        "share": 0,
+        "band": "play"
+      },
+      {
+        "name": "centre",
+        "tiles": 18,
+        "alive": 6,
+        "share": 33.3,
+        "band": "play"
+      },
+      {
+        "name": "middle-right",
+        "tiles": 15,
+        "alive": 11,
+        "share": 73.3,
+        "band": "play, far"
+      },
+      {
+        "name": "lower-left",
+        "tiles": 15,
+        "alive": 3,
+        "share": 20,
+        "band": "play"
+      },
+      {
+        "name": "lower-centre",
+        "tiles": 18,
+        "alive": 2,
+        "share": 11.1,
+        "band": "play"
+      },
+      {
+        "name": "lower-right",
+        "tiles": 15,
+        "alive": 5,
+        "share": 33.3,
+        "band": "play"
+      }
+    ],
+    "dead": [
+      {
+        "name": "upper-left",
+        "band": "play, far",
+        "share": 0
+      },
+      {
+        "name": "middle-left",
+        "band": "play",
+        "share": 0
+      }
+    ],
+    "alive": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "frames": 5,
+    "seconds": 2,
+    "moved": false,
+    "meanChangedPx": 283,
+    "pairs": 4,
+    "skipped": 0,
+    "unknownPct": 0,
+    "maxMove": 0
+  },
+  "palettes": [
+    {
+      "name": "saigon",
+      "count": 137
+    }
+  ],
+  "rows": {
+    "repetition": {
+      "on": "albedo",
+      "cells": 0,
+      "share": 0,
+      "shapes": 19,
+      "rows": 0,
+      "ref": 0,
+      "limit": 14,
+      "gap": -1.4,
+      "planes": [
+        {
+          "name": "play",
+          "frame": 76,
+          "shapes": 14,
+          "repeated": 0,
+          "share": 0,
+          "rows": 0,
+          "region": ""
+        },
+        {
+          "name": "mid",
+          "frame": 1.2,
+          "shapes": 0,
+          "repeated": 0,
+          "share": 0,
+          "rows": 0,
+          "region": ""
+        },
+        {
+          "name": "far",
+          "frame": 22.7,
+          "shapes": 5,
+          "repeated": 0,
+          "share": 0,
+          "rows": 0,
+          "region": ""
+        }
+      ],
+      "byRegion": [
+        {
+          "name": "upper-left",
+          "shapes": 1,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "upper-centre",
+          "shapes": 1,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "upper-right",
+          "shapes": 0,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "middle-left",
+          "shapes": 1,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "centre",
+          "shapes": 3,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "middle-right",
+          "shapes": 9,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "lower-left",
+          "shapes": 2,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "lower-centre",
+          "shapes": 2,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "lower-right",
+          "shapes": 0,
+          "repeated": 0,
+          "share": 0
+        }
+      ],
+      "items": [
+        {
+          "where": "the frame",
+          "share": 0,
+          "shapes": 19,
+          "rows": 0,
+          "gap": -1.4,
+          "text": "the frame: 0 % of its 19 shapes are one silhouette repeated 4 times or more (reference 0 %)"
+        }
+      ]
+    },
+    "objects": {
+      "share": 8.6,
+      "ref": 3,
+      "offsets": 8,
+      "copies": 2,
+      "flagged": true,
+      "gap": 1.775,
+      "text": "8.6 % of the frame is a px-for-px copy of another part of it: the area at 24 %, 3 % (7 x 12 % of the frame) appears again 229, 0 units away: one object stamped. Build it from a recipe with its own seed per instance and vary the silhouette first",
+      "where": "the upper-left",
+      "groups": []
+    },
+    "regions": null,
+    "layout": {
+      "dE": 21.62,
+      "offShare": 67.9,
+      "gap": 2.086,
+      "regions": [
+        {
+          "name": "upper-left",
+          "dE": 18.3,
+          "dL": -12.6,
+          "dC": 11.5,
+          "off": 78,
+          "now": "#7e9ba2",
+          "ref": "#e6ae8a",
+          "how": "darker by 13, bluer"
+        },
+        {
+          "name": "upper-centre",
+          "dE": 19.2,
+          "dL": -14.4,
+          "dC": 11.6,
+          "off": 79,
+          "now": "#809ea7",
+          "ref": "#efb891",
+          "how": "darker by 14, bluer"
+        },
+        {
+          "name": "upper-right",
+          "dE": 20.2,
+          "dL": 0.9,
+          "dC": 8.3,
+          "off": 64,
+          "now": "#7f9696",
+          "ref": "#ac846c",
+          "how": "greener"
+        },
+        {
+          "name": "middle-left",
+          "dE": 17.8,
+          "dL": -0.9,
+          "dC": 5.1,
+          "off": 56,
+          "now": "#8e897e",
+          "ref": "#ac8169",
+          "how": "greener"
+        },
+        {
+          "name": "centre",
+          "dE": 19.6,
+          "dL": -7.3,
+          "dC": 7.5,
+          "off": 65,
+          "now": "#8e8476",
+          "ref": "#ca8c61",
+          "how": "darker by 7, bluer"
+        },
+        {
+          "name": "middle-right",
+          "dE": 13.7,
+          "dL": 2,
+          "dC": 4.7,
+          "off": 36,
+          "now": "#928c7b",
+          "ref": "#a67b67",
+          "how": "greener"
+        },
+        {
+          "name": "lower-left",
+          "dE": 24.8,
+          "dL": -11.9,
+          "dC": 4.8,
+          "off": 67,
+          "now": "#28343b",
+          "ref": "#614c4b",
+          "how": "darker by 12, greener"
+        },
+        {
+          "name": "lower-centre",
+          "dE": 33.6,
+          "dL": -25.3,
+          "dC": 10.6,
+          "off": 88,
+          "now": "#2a373d",
+          "ref": "#a36b49",
+          "how": "darker by 25, bluer"
+        },
+        {
+          "name": "lower-right",
+          "dE": 27.5,
+          "dL": -20.1,
+          "dC": 7.3,
+          "off": 78,
+          "now": "#30383d",
+          "ref": "#8b6252",
+          "how": "darker by 20, bluer"
+        }
+      ]
+    },
+    "farBand": {
+      "px": 31082,
+      "share": 24,
+      "now": {
+        "p10": 56.8,
+        "p50": 65.1,
+        "p90": 65.1,
+        "spread": 17.2
+      },
+      "ref": {
+        "p10": 13.8,
+        "p50": 77.3,
+        "p90": 86.5,
+        "spread": 73.4
+      },
+      "gap": 5.143,
+      "text": "the far band (24 % of the frame) is flatter than the reference: its values span 17 against 73, its darks sit at L 57 against 14"
+    },
+    "mid": {
+      "now": 39.26851851851852,
+      "ref": 19.77874087591241,
+      "gap": 1.815,
+      "text": "mid values 39 % of the frame vs 20 %: too much of the frame sits in half-tone"
+    },
+    "keyMotion": {
+      "samples": 3,
+      "staticPx": 129430,
+      "staticShare": 99.9,
+      "changed": 0,
+      "mean": 51,
+      "region": "lower-left",
+      "byRegion": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.04,
+        0,
+        0
+      ],
+      "verdict": "still",
+      "gap": -0.01,
+      "claimed": false,
+      "view": "sun",
+      "text": "the key is still: 0.0 % of the static px change in the sun view over 2 s"
+    },
+    "mass": {
+      "pxShare": 0.66,
+      "masses": [
+        {
+          "name": "play",
+          "frame": 76,
+          "moved": 0.83,
+          "soft": 0.1,
+          "travel": 0,
+          "away": 0.1,
+          "verdict": "static",
+          "stillest": "middle-left",
+          "stillestMoved": 0
+        },
+        {
+          "name": "far",
+          "frame": 22.7,
+          "moved": 0.15,
+          "soft": 0.5,
+          "travel": 0,
+          "away": 0,
+          "verdict": "static",
+          "stillest": "upper-left",
+          "stillestMoved": 0
+        }
+      ],
+      "gap": 0.975,
+      "text": "far (23 % of the frame) does not move: 0.1 % of its px ever change; play (76 % of the frame) does not move: 0.8 % of its px ever change"
+    },
+    "figureClip": {
+      "samples": 5,
+      "gap": 1.941,
+      "figures": [
+        {
+          "name": "hero",
+          "seen": 5,
+          "off": 0,
+          "exact": true,
+          "partsFrom": "page",
+          "states": [
+            {
+              "state": "idle",
+              "n": 5,
+              "parts": {
+                "body": {
+                  "lost": 1,
+                  "contrast": 0.07,
+                  "px": 136
+                },
+                "legs": {
+                  "lost": 1,
+                  "contrast": 0.05,
+                  "px": 33
+                },
+                "head": {
+                  "lost": 0,
+                  "contrast": 0.27,
+                  "px": 59
+                }
+              },
+              "issues": {
+                "value": 0.8
+              },
+              "face": 0,
+              "hidden": 0,
+              "problems": [
+                "body lost in 100 % of its 5 sample(s) (colour distance 0.07 to what is behind it)",
+                "legs lost in 100 % of its 5 sample(s) (colour distance 0.05 to what is behind it)",
+                "sits on the same value as its surroundings in 80 % of its 5 sample(s)"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "poi-dinh-doc-lap",
+          "seen": 5,
+          "off": 0,
+          "exact": false,
+          "partsFrom": "none",
+          "states": [
+            {
+              "state": "open",
+              "n": 5,
+              "parts": {},
+              "issues": {},
+              "face": 0,
+              "hidden": 0,
+              "problems": []
+            }
+          ]
+        },
+        {
+          "name": "poi-nha-tho-duc-ba",
+          "seen": 0,
+          "off": 5,
+          "exact": false,
+          "partsFrom": "none",
+          "states": []
+        },
+        {
+          "name": "poi-buu-dien-trung-tam",
+          "seen": 0,
+          "off": 5,
+          "exact": false,
+          "partsFrom": "none",
+          "states": []
+        }
+      ],
+      "problems": [
+        "hero [idle]: body lost in 100 % of its 5 sample(s) (colour distance 0.07 to what is behind it)",
+        "hero [idle]: legs lost in 100 % of its 5 sample(s) (colour distance 0.05 to what is behind it)",
+        "hero [idle]: sits on the same value as its surroundings in 80 % of its 5 sample(s)"
+      ]
+    }
+  },
+  "repeat": {
+    "word": "share",
+    "rounds": [
+      2,
+      3,
+      4
+    ],
+    "text": "Dark share moved 0.36% to 3.14% (dark asphalt body 0 + INK doorway) but L p5 stuck at 23 vs key 13: a bright Saigon day has a higher value floor than the desert late-sun key — anchor mismatch, not a strip defect; stop here after 3 fix rounds"
+  },
+  "captureAt": 72,
+  "capture": {
+    "sec": null,
+    "estimate": false,
+    "fresh": null,
+    "file": null
+  },
+  "hud": false,
+  "anchor": {
+    "file": "/home/hatch/.agents/skills/pixelcore/assets/gallery/source/daylight-fog-layers.png",
+    "name": "source/daylight-fog-layers",
+    "why": "remembered from an earlier round",
+    "scale": "native px",
+    "width": 640,
+    "height": 360
+  },
+  "photo": null,
+  "key": {
+    "file": "/home/hatch/.agents/skills/pixelcore/assets/gallery/generated/desert-courtyard-late-sun.png",
+    "name": "generated/desert-courtyard-late-sun"
+  },
+  "frame": {
+    "width": 480,
+    "height": 270
+  },
+  "zoom": {
+    "sheet": 1,
+    "crops": 4
+  },
+  "crops": [
+    {
+      "label": "now busy 1 @300,51",
+      "x": 300,
+      "y": 51,
+      "w": 60,
+      "h": 34,
+      "edges": 0.34852941176470587,
+      "lum": 0.5892577313324985,
+      "dark": 0,
+      "black": 0
+    },
+    {
+      "label": "now busy 2 @240,68",
+      "x": 240,
+      "y": 68,
+      "w": 60,
+      "h": 34,
+      "edges": 0.3392156862745098,
+      "lum": 0.5303582289128327,
+      "dark": 0,
+      "black": 0
+    },
+    {
+      "label": "now calm @420,51",
+      "x": 420,
+      "y": 51,
+      "w": 60,
+      "h": 34,
+      "edges": 0,
+      "lum": 0.49254274368286133,
+      "dark": 0,
+      "black": 0
+    },
+    {
+      "label": "now poi-dinh-doc-lap",
+      "x": 186,
+      "y": 194,
+      "w": 48,
+      "h": 24
+    },
+    {
+      "label": "now poi-nha-tho-duc-ba",
+      "x": 636,
+      "y": 194,
+      "w": 48,
+      "h": 24
+    }
+  ],
+  "anchorCrops": [
+    {
+      "label": "anchor busy 1",
+      "x": 360,
+      "y": 255,
+      "w": 60,
+      "h": 34,
+      "edges": 0.6098039215686275,
+      "lum": 0.22952383376438829,
+      "dark": 0.12549019607843137,
+      "black": 0
+    },
+    {
+      "label": "anchor busy 2",
+      "x": 270,
+      "y": 255,
+      "w": 60,
+      "h": 34,
+      "edges": 0.5965686274509804,
+      "lum": 0.21864642166696927,
+      "dark": 0.21519607843137256,
+      "black": 0
+    },
+    {
+      "label": "anchor calm",
+      "x": 570,
+      "y": 85,
+      "w": 60,
+      "h": 34,
+      "edges": 0.018137254901960786,
+      "lum": 0.5564244987917881,
+      "dark": 0,
+      "black": 0
+    },
+    {
+      "label": "anchor dark",
+      "x": 180,
+      "y": 0,
+      "w": 60,
+      "h": 34,
+      "edges": 0,
+      "lum": 0.1310839205980301,
+      "dark": 1,
+      "black": 0
+    }
+  ],
+  "boxes": [
+    {
+      "name": "hero",
+      "x": 48,
+      "y": 216,
+      "w": 12,
+      "h": 16,
+      "vx": 48,
+      "vy": 214,
+      "role": "hero",
+      "state": "idle"
+    },
+    {
+      "name": "poi-dinh-doc-lap",
+      "x": 186,
+      "y": 196,
+      "w": 48,
+      "h": 24,
+      "vx": 186,
+      "vy": 194,
+      "role": "poi",
+      "state": "open"
+    },
+    {
+      "name": "poi-nha-tho-duc-ba",
+      "x": 636,
+      "y": 196,
+      "w": 48,
+      "h": 24,
+      "vx": 636,
+      "vy": 194,
+      "role": "poi",
+      "state": "open"
+    },
+    {
+      "name": "poi-buu-dien-trung-tam",
+      "x": 996,
+      "y": 196,
+      "w": 48,
+      "h": 24,
+      "vx": 996,
+      "vy": 194,
+      "role": "poi",
+      "state": "open"
+    }
+  ],
+  "figures": [
+    {
+      "name": "hero",
+      "ok": false,
+      "problems": [
+        "value: the figure (0.10) sits on the same value as its surroundings (0.14): step its ramps apart or put it on a lighter / darker area"
+      ],
+      "px": 294,
+      "edge": 0.7289719626168224,
+      "figLuma": 0.0967756862745098,
+      "bgLuma": 0.14040549019607845,
+      "sep": 0.04362980392156865,
+      "range": 0.29675137254901957,
+      "faceLuma": 0.46529333333333334,
+      "faceMark": 0.45601882352941175,
+      "faceSep": 0.3685176470588235,
+      "visible": 0.6496598639455783,
+      "headMark": 0.45601882352941175,
+      "skinPx": 24,
+      "headRange": 0.405038431372549,
+      "parts": {
+        "body": {
+          "px": 136,
+          "contrast": 0.06892484582061549,
+          "ok": false
+        },
+        "legs": {
+          "px": 33,
+          "contrast": 0.048948968710995834,
+          "ok": false
+        },
+        "head": {
+          "px": 61,
+          "contrast": 0.20442547092808083,
+          "ok": true
+        }
+      },
+      "off": false
+    }
+  ],
+  "lightStats": {
+    "dropped": 0,
+    "candidates": 1,
+    "budget": 12,
+    "inSolid": 0,
+    "ceiling": 0,
+    "cookie": 0,
+    "drift": 0
+  },
+  "lightRange": {
+    "range": 2.159954194681484,
+    "share": 0.2237633720676498,
+    "p10": 0.36428138613700867,
+    "p90": 1.6279759407043457,
+    "n": 98518,
+    "clipped": 10.690432205282283
+  },
+  "life": null,
+  "piloted": false,
+  "pageWarnings": [
+    "[pixelcore] setFrame(480, 270): the frame was asked 1 time(s) before it was set, and answered 640 × 360 (unit 1): whatever was built then (kits, figures, feel tables at a module's top level) took its size DEFAULTS at …",
+    "layerStack: a daylight env (sky luma 0.23): the haze lifts black to mid 0.18 (limit 0.14, haze 20 %) (sRGB 0..1). Nothing on those planes shows darker, so the picture loses its dark end and reads washed out. Fit the s…"
+  ],
+  "numbers": {
+    "flat": {
+      "now": 48.69111654441728,
+      "anchor": 21.12701252236136,
+      "key": 12.700947514106248
+    },
+    "contrast": {
+      "now": 0.05362352728843689,
+      "anchor": 0.12317332625389099,
+      "key": 0.32990196347236633
+    },
+    "palette": {
+      "now": 71,
+      "anchor": 62,
+      "key": 14995
+    },
+    "planeDark": {
+      "now": 0.7445987654320988,
+      "anchor": 10.585069444444445,
+      "key": 9.210766423357665
+    },
+    "planeMid": {
+      "now": 39.26851851851852,
+      "anchor": 33.1171875,
+      "key": 19.77874087591241
+    },
+    "planeLight": {
+      "now": 59.98688271604938,
+      "anchor": 56.29774305555556,
+      "key": 71.01049270072993
+    },
+    "lumP50": {
+      "now": 0.49254274368286133,
+      "anchor": 0.3712439239025116,
+      "key": 0.5681231617927551
+    },
+    "satP50": {
+      "now": 0.3541666567325592,
+      "anchor": 0.30612245202064514,
+      "key": 0.46408841013908386
+    }
+  },
+  "sheet": "/home/hatch/workspace/sai-gon-pixel-core/shots/rounds/r05/sheet.png",
+  "warnings": [
+    "this folder's rounds were of strip.html; now index.html?scene=s1. A second screen gets its own rounds, anchor and LOG: --scene <name> (or --dir).",
+    "VALUE STRUCTURE off the key generated/desert-courtyard-late-sun: dark share 0.6 % vs 8.5 % (most in the upper-right: 0 % vs 29 %); L p5 26 vs 13. The frame is washed out: cut the haze and air light on the far planes, lower the ambient, and give the near frame and the darkest materials real darks (light.md). It is the top lever until it closes.",
+    "FLAT PLANE — far: 0 % of its px carry a normal (under 50 %), its light spans 0.0 stops: the flat parts take one light value. Give every surface on it a FORM (a pitched or yawed plane, a round, a ridged or facet modifier: formPlane, formRound, formRidged) so each px carries a normal and the key models it (surfaces.md, light.md).",
+    "FLAT PLANE — play: 4 % of its px carry a normal (under 25 %), its light spans 2.0 stops: the flat parts take one light value. Give every surface on it a FORM (a pitched or yawed plane, a round, a ridged or facet modifier: formPlane, formRound, formRidged) so each px carries a normal and the key models it (surfaces.md, light.md).",
+    "PAINTED SHADE? — far: its light spans 0.0 stops but its albedo 1.5: the shade looks painted in (darkened albedo, not light). Keep the local colour in the albedo and let the form's normals, the key and cast shade make the dark side (light.md).",
+    "LIFE: 25 % of the screen moves at a still camera (under 45 %); static plane(s): far 19 % of 32 tiles; upper-left (play, far): static; middle-left (play): static. Kits count what is simulated; this is WHERE nothing moves: give every static plane something that moves in its own layer px (a drift, a bob, a turn, a sway) (life.md §1).",
+    "STILL MASS — far (23 % of the frame) does not move: 0.1 % of its px ever change; play (76 % of the frame) does not move: 0.8 % of its px ever change. Tile cover counts a tile when a few px in it change; a mass moves when its own surface does: slow drift between its rows or bands, marks that travel over it, light that crosses it, all in its own layer px (life.md §1).",
+    "OBJECTS — 8.6 % of the frame is a px-for-px copy of another part of it: the area at 24 %, 3 % (7 x 12 % of the frame) appears again 229, 0 units away: one object stamped. Build it from a recipe with its own seed per instance and vary the silhouette first (surfaces.md, recipes).",
+    "PLAN — plan.json cannot be read (Expected ',' or '}' after property value in JSON at position 3040 (line 2 column 1)): no region rows this round. Write it again: refkit.mjs plan <picture | --brief file> --out plan.json.",
+    "LAYOUT off the key generated/desert-courtyard-late-sun: layout dE 21.6, 68 % of the frame off the reference's colour: lower-centre dE 34 (darker by 25, bluer; #2a373d vs #a36b49); lower-right dE 28 (darker by 20, bluer; #30383d vs #8b6252); lower-left dE 25 (darker by 12, greener; #28343b vs #614c4b). The value structure can match while a region is the wrong colour: open the sheet at the regions named and repaint the largest field there toward the reference's colour and shapes.",
+    "FAR BAND — the far band (24 % of the frame) is flatter than the reference: its values span 17 against 73, its darks sit at L 57 against 14. Haze lifts the far planes' darks: keep openings, undersides and the shade side of every form as real darks there (a deeper body step, baked occlusion or key shade on the far layers, a lower haze share), and one or two lit accents (light.md).",
+    "FIGURE OVER THE SAMPLE — hero [idle]: body lost in 100 % of its 5 sample(s) (colour distance 0.07 to what is behind it). A figure is judged in every state it shows, not at one moment: step a lost part's ramp off what it passes (a lighter tone on the part, a hue its surroundings do not have: contrastRamp(color, against)) and keep local lights under the level that washes it out (characters.md).",
+    "FIGURE OVER THE SAMPLE — hero [idle]: legs lost in 100 % of its 5 sample(s) (colour distance 0.05 to what is behind it). A figure is judged in every state it shows, not at one moment: step a lost part's ramp off what it passes (a lighter tone on the part, a hue its surroundings do not have: contrastRamp(color, against)) and keep local lights under the level that washes it out (characters.md).",
+    "FIGURE OVER THE SAMPLE — hero [idle]: sits on the same value as its surroundings in 80 % of its 5 sample(s). A figure is judged in every state it shows, not at one moment: step a lost part's ramp off what it passes (a lighter tone on the part, a hue its surroundings do not have: contrastRamp(color, against)) and keep local lights under the level that washes it out (characters.md)."
+  ],
+  "notes": [],
+  "next": [
+    "HAND OVER now: the deliverables you have, the checks you ran (checks.md §1) and NOTES with what falls short."
+  ]
+}

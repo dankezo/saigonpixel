@@ -1,0 +1,485 @@
+{
+  "round": 1,
+  "at": 1796439786,
+  "elapsedMin": 22.88,
+  "budgetMin": 40,
+  "pct": 57,
+  "phase": "rounds",
+  "verdict": "NOT DONE at 57 %: 9 min of look rounds left, stop adding at min 32",
+  "nextRoundAt": 27,
+  "clock": "/home/hatch/workspace/sai-gon-pixel-core/.t0",
+  "kind": "game",
+  "complete": null,
+  "converged": null,
+  "change": null,
+  "lever": {
+    "id": "focal",
+    "title": "detail density at the focal area",
+    "how": "2–3 scales of marks, the strongest value contrast and the crispest edges where the eye lands; compare the busy crops with the reference's, and each named region with its own (refkit.mjs regions)",
+    "ref": "surfaces.md (materials, patterns, level of detail)",
+    "why": "value structure off the reference: edge density 13.5 vs 27.4 (thinnest in the centre: 9.5 vs 37.5)"
+  },
+  "levers": {
+    "open": [
+      "figures",
+      "light",
+      "motion",
+      "timing",
+      "focal",
+      "plain",
+      "framing",
+      "sound",
+      "level"
+    ],
+    "spent": [],
+    "worked": {},
+    "kept": false,
+    "reopened": null
+  },
+  "gaps": {
+    "plain": {
+      "gap": 2.35,
+      "text": "10.9 % of the frame is a px-for-px copy of another part of it: the area at 10 %, 39 % (25 x 16 % of the frame) appears again 59, 0 units away and 3 times in all: one object stamped. Build it from a recipe with its own seed per instance and vary the silhouette first",
+      "region": "the middle-left"
+    },
+    "framing": {
+      "gap": -0.76,
+      "text": "dead dark 8×8 blocks 5 % (anchor 14 %)"
+    },
+    "focal": {
+      "gap": 2.373,
+      "text": "edge density 13.5 vs 27.4 (thinnest in the centre: 9.5 vs 37.5)",
+      "region": "centre"
+    },
+    "light": {
+      "gap": -0.206,
+      "text": "dark share 12.2 % vs 17.8 % (most in the middle-left: 0 % vs 26 %)",
+      "region": "middle-left"
+    }
+  },
+  "value": {
+    "now": {
+      "dark": 12.18,
+      "p5": 9.1,
+      "p50": 43.8,
+      "p95": 77.4,
+      "edge": 13.51
+    },
+    "ref": {
+      "dark": 17.84,
+      "p5": 10.8,
+      "p50": 31.5,
+      "p95": 67.8,
+      "edge": 27.35
+    },
+    "against": "the photo generated/rain-neon-night-street",
+    "gated": true,
+    "off": true,
+    "washed": false,
+    "items": [
+      {
+        "id": "dark",
+        "now": 12.176697530864198,
+        "ref": 17.842345505617978,
+        "gap": -0.20615145960352432,
+        "region": "middle-left",
+        "text": "dark share 12.2 % vs 17.8 % (most in the middle-left: 0 % vs 26 %)"
+      },
+      {
+        "id": "p5",
+        "now": 9.1,
+        "ref": 10.8,
+        "gap": -0.7166666666666666,
+        "region": "middle-left",
+        "text": "L p5 9 vs 11"
+      },
+      {
+        "id": "edge",
+        "now": 13.513954738807431,
+        "ref": 27.353036444353787,
+        "gap": 2.3729544027528537,
+        "region": "centre",
+        "text": "edge density 13.5 vs 27.4 (thinnest in the centre: 9.5 vs 37.5)"
+      }
+    ]
+  },
+  "planes": null,
+  "planeHints": [],
+  "cover": null,
+  "palettes": null,
+  "rows": {
+    "repetition": {
+      "on": "final",
+      "cells": 5,
+      "share": 15.9,
+      "shapes": 138,
+      "rows": 68,
+      "ref": 0,
+      "limit": 14,
+      "gap": 0.19,
+      "planes": [],
+      "byRegion": [
+        {
+          "name": "upper-left",
+          "shapes": 8,
+          "repeated": 2,
+          "share": 25
+        },
+        {
+          "name": "upper-centre",
+          "shapes": 8,
+          "repeated": 3,
+          "share": 37.5
+        },
+        {
+          "name": "upper-right",
+          "shapes": 15,
+          "repeated": 2,
+          "share": 13.3
+        },
+        {
+          "name": "middle-left",
+          "shapes": 10,
+          "repeated": 5,
+          "share": 50
+        },
+        {
+          "name": "centre",
+          "shapes": 18,
+          "repeated": 5,
+          "share": 27.8
+        },
+        {
+          "name": "middle-right",
+          "shapes": 20,
+          "repeated": 4,
+          "share": 20
+        },
+        {
+          "name": "lower-left",
+          "shapes": 12,
+          "repeated": 1,
+          "share": 8.3
+        },
+        {
+          "name": "lower-centre",
+          "shapes": 27,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "lower-right",
+          "shapes": 20,
+          "repeated": 0,
+          "share": 0
+        }
+      ],
+      "items": [
+        {
+          "where": "the frame",
+          "share": 15.9,
+          "shapes": 138,
+          "rows": 68,
+          "gap": 0.19,
+          "text": "the frame: 16 % of its 138 shapes are one silhouette repeated 4 times or more, 68 % of them in rows on a shared baseline (reference 0 %)"
+        }
+      ]
+    },
+    "objects": {
+      "share": 10.9,
+      "ref": 0,
+      "offsets": 8,
+      "copies": 3,
+      "flagged": true,
+      "gap": 2.35,
+      "text": "10.9 % of the frame is a px-for-px copy of another part of it: the area at 10 %, 39 % (25 x 16 % of the frame) appears again 59, 0 units away and 3 times in all: one object stamped. Build it from a recipe with its own seed per instance and vary the silhouette first",
+      "where": "the middle-left",
+      "groups": []
+    },
+    "regions": null,
+    "layout": {
+      "dE": 20.97,
+      "offShare": 68.7,
+      "gap": 2.121,
+      "regions": [
+        {
+          "name": "upper-left",
+          "dE": 21.5,
+          "dL": -0.8,
+          "dC": 9.1,
+          "off": 84,
+          "now": "#55393d",
+          "ref": "#3a3f6e",
+          "how": "yellower"
+        },
+        {
+          "name": "upper-centre",
+          "dE": 19.8,
+          "dL": 8.9,
+          "dC": 6.1,
+          "off": 59,
+          "now": "#4d4145",
+          "ref": "#222c4b",
+          "how": "lighter by 9, yellower"
+        },
+        {
+          "name": "upper-right",
+          "dE": 18.2,
+          "dL": 8.2,
+          "dC": 9.5,
+          "off": 63,
+          "now": "#5c514a",
+          "ref": "#353867",
+          "how": "lighter by 8, yellower"
+        },
+        {
+          "name": "middle-left",
+          "dE": 19.6,
+          "dL": 12.6,
+          "dC": 5.6,
+          "off": 60,
+          "now": "#665960",
+          "ref": "#32385b",
+          "how": "lighter by 13, yellower"
+        },
+        {
+          "name": "centre",
+          "dE": 22,
+          "dL": 0.3,
+          "dC": 5.8,
+          "off": 78,
+          "now": "#5d5d61",
+          "ref": "#62557c",
+          "how": "yellower"
+        },
+        {
+          "name": "middle-right",
+          "dE": 17.3,
+          "dL": 8.8,
+          "dC": 7.4,
+          "off": 59,
+          "now": "#5e5a55",
+          "ref": "#4b3960",
+          "how": "lighter by 9, yellower"
+        },
+        {
+          "name": "lower-left",
+          "dE": 22.1,
+          "dL": 8.8,
+          "dC": 7.1,
+          "off": 71,
+          "now": "#554747",
+          "ref": "#2d3055",
+          "how": "lighter by 9, yellower"
+        },
+        {
+          "name": "lower-centre",
+          "dE": 26.1,
+          "dL": 0.7,
+          "dC": 5.1,
+          "off": 81,
+          "now": "#4a4241",
+          "ref": "#443d5a",
+          "how": "yellower"
+        },
+        {
+          "name": "lower-right",
+          "dE": 22.1,
+          "dL": 7.7,
+          "dC": 6.5,
+          "off": 63,
+          "now": "#59514f",
+          "ref": "#3f395d",
+          "how": "lighter by 8, yellower"
+        }
+      ]
+    },
+    "farBand": null,
+    "mid": {
+      "now": 42.05941358024691,
+      "ref": 43.47612359550562,
+      "gap": -0.907,
+      "text": "mid values 42 % of the frame vs 43 %"
+    },
+    "keyMotion": null,
+    "mass": null,
+    "figureClip": null
+  },
+  "repeat": null,
+  "captureAt": 32,
+  "capture": {
+    "sec": null,
+    "estimate": false,
+    "fresh": null,
+    "file": null
+  },
+  "hud": false,
+  "anchor": {
+    "file": "/home/hatch/.agents/skills/pixelcore/assets/gallery/source/cave-haze-hanging-lantern.png",
+    "name": "source/cave-haze-hanging-lantern",
+    "why": "style anchor for your photo (the engine render closest to the photo's key; --style <name> picks another); the photo generated/rain-neon-night-street sets subject, layout and key",
+    "scale": "native px",
+    "width": 640,
+    "height": 360
+  },
+  "photo": "/home/hatch/.agents/skills/pixelcore/assets/gallery/generated/rain-neon-night-street.png",
+  "key": {
+    "file": "/home/hatch/.agents/skills/pixelcore/assets/gallery/generated/rain-neon-night-street.png",
+    "name": "generated/rain-neon-night-street"
+  },
+  "frame": {
+    "width": 480,
+    "height": 270
+  },
+  "zoom": {
+    "sheet": 1,
+    "crops": 4
+  },
+  "crops": [
+    {
+      "label": "now busy 1 @180,170",
+      "x": 180,
+      "y": 170,
+      "w": 60,
+      "h": 34,
+      "edges": 0.4808823529411765,
+      "lum": 0.37713067362851954,
+      "dark": 0.11666666666666667,
+      "black": 0
+    },
+    {
+      "label": "now busy 2 @30,204",
+      "x": 30,
+      "y": 204,
+      "w": 60,
+      "h": 34,
+      "edges": 0.3872549019607843,
+      "lum": 0.536599830724299,
+      "dark": 0.03823529411764706,
+      "black": 0.0004901960784313725
+    },
+    {
+      "label": "now calm @0,17",
+      "x": 0,
+      "y": 17,
+      "w": 60,
+      "h": 34,
+      "edges": 0,
+      "lum": 0.14888156950473785,
+      "dark": 0,
+      "black": 0
+    }
+  ],
+  "anchorCrops": [
+    {
+      "label": "anchor busy 1",
+      "x": 150,
+      "y": 272,
+      "w": 60,
+      "h": 34,
+      "edges": 0.6524509803921569,
+      "lum": 0.3581167360694677,
+      "dark": 0.056862745098039215,
+      "black": 0
+    },
+    {
+      "label": "anchor busy 2",
+      "x": 60,
+      "y": 238,
+      "w": 60,
+      "h": 34,
+      "edges": 0.5892156862745098,
+      "lum": 0.4175446400638012,
+      "dark": 0.043627450980392155,
+      "black": 0
+    },
+    {
+      "label": "anchor calm",
+      "x": 210,
+      "y": 170,
+      "w": 60,
+      "h": 34,
+      "edges": 0.047058823529411764,
+      "lum": 0.3597281633054509,
+      "dark": 0,
+      "black": 0
+    },
+    {
+      "label": "anchor dark",
+      "x": 390,
+      "y": 289,
+      "w": 60,
+      "h": 34,
+      "edges": 0,
+      "lum": 0.08297035961466677,
+      "dark": 1,
+      "black": 0
+    }
+  ],
+  "boxes": [],
+  "figures": [],
+  "lightStats": null,
+  "lightRange": null,
+  "life": null,
+  "piloted": false,
+  "pageWarnings": [],
+  "numbers": {
+    "flat": {
+      "now": 41.75934910800925,
+      "anchor": 18.87296121299485,
+      "key": 4.683005407893223
+    },
+    "contrast": {
+      "now": 0.0630580484867096,
+      "anchor": 0.13346587121486664,
+      "key": 0.30323606729507446
+    },
+    "palette": {
+      "now": 103,
+      "anchor": 72,
+      "key": 20606
+    },
+    "planeDark": {
+      "now": 14.994598765432098,
+      "anchor": 34.75043402777778,
+      "key": 35.962078651685395
+    },
+    "planeMid": {
+      "now": 42.05941358024691,
+      "anchor": 44.255642361111114,
+      "key": 43.47612359550562
+    },
+    "planeLight": {
+      "now": 42.94598765432099,
+      "anchor": 20.99392361111111,
+      "key": 20.56179775280899
+    },
+    "lumP50": {
+      "now": 0.3204250931739807,
+      "anchor": 0.18411216139793396,
+      "key": 0.17770352959632874
+    },
+    "satP50": {
+      "now": 0.26829269528388977,
+      "anchor": 0.380952388048172,
+      "key": 0.5841584205627441
+    }
+  },
+  "sheet": "/home/hatch/workspace/sai-gon-pixel-core/shots/s7/rounds/r01/sheet.png",
+  "warnings": [
+    "--key night-wet ignored: your photo takes the key slot (it sets layout and key)",
+    "VALUE STRUCTURE off the photo generated/rain-neon-night-street: edge density 13.5 vs 27.4 (thinnest in the centre: 9.5 vs 37.5). It is the top lever until it closes.",
+    "REPETITION — the frame: 16 % of its 138 shapes are one silhouette repeated 4 times or more, 68 % of them in rows on a shared baseline (reference 0 %). A field stamped from one shape reads as mechanical: vary the size widely (1 : 4 and more), break and overlap the outlines, merge neighbours, and take the shapes off shared baselines; draw what recurs from one recipe with a seed per instance (stampSet, fieldOn), silhouette first (surfaces.md).",
+    "OBJECTS — 10.9 % of the frame is a px-for-px copy of another part of it: the area at 10 %, 39 % (25 x 16 % of the frame) appears again 59, 0 units away and 3 times in all: one object stamped. Build it from a recipe with its own seed per instance and vary the silhouette first (surfaces.md, recipes).",
+    "LAYOUT off the photo generated/rain-neon-night-street: layout dE 21.0, 69 % of the frame off the reference's colour: lower-centre dE 26 (yellower; #4a4241 vs #443d5a); lower-left dE 22 (lighter by 9, yellower; #554747 vs #2d3055); lower-right dE 22 (lighter by 8, yellower; #59514f vs #3f395d). The value structure can match while a region is the wrong colour: open the sheet at the regions named and repaint the largest field there toward the reference's colour and shapes."
+  ],
+  "notes": [
+    "the anchor is a photo: it is the reference for subject, layout and key (it takes the key slot), not for pixel handling. Measure it once: node $S/scripts/refkit.mjs palette ../../.agents/skills/pixelcore/assets/gallery/generated/rain-neon-night-street.png --n 24 --swatch ref/palette.png and refkit.mjs stats on it (references.md §1–2); read it into a plan with refkit.mjs plan (translate.md). A room or street seen in perspective: scenes.md §8.27."
+  ],
+  "next": [
+    "LOOK at shots/s7/rounds/r01/sheet.png, then: round.mjs --note \"…\" \"…\" \"…\" (the 3 biggest differences from the anchor, biggest first, each with where and its lever; they go under round 1 in shots/s7/LOG.md)",
+    "DO: fix difference 1 in 1–3 changes. A difference that survives two rounds needs a different lever.",
+    "LEVER: READ surfaces.md (materials, patterns, level of detail) — detail density at the focal area (value structure off the reference: edge density 13.5 vs 27.4 (thinnest in the centre: 9.5 vs 37.5)): 2–3 scales of marks, the strongest value contrast and the crispest edges where the eye lands; compare the busy crops with the reference's, and each named region with its own (refkit.mjs regions). Tag notes [focal]; round.mjs --done focal \"why\" when spent.",
+    "TIME: next round ~min 27; final capture from min 32 (time it once: record.mjs … --dry-estimate). Never wait for the clock: spare minutes go to the lever. OPEN: 5 warning(s) this round, first: --key night-wet ignored: your photo takes the key slot (it sets layout and key). CLOCK: started 02:40, read from /home/hatch/workspace/sai-gon-pixel-core/.t0."
+  ]
+}

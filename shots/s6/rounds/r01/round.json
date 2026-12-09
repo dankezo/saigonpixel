@@ -1,0 +1,558 @@
+{
+  "round": 1,
+  "at": 1796438420,
+  "elapsedMin": 0.08,
+  "budgetMin": 40,
+  "pct": 0,
+  "phase": "build",
+  "verdict": "NOT DONE at 0 %: 32 min of look rounds left, stop adding at min 32",
+  "nextRoundAt": 4,
+  "clock": "/home/hatch/workspace/sai-gon-pixel-core/.t0",
+  "kind": "game",
+  "complete": null,
+  "converged": null,
+  "change": null,
+  "lever": null,
+  "levers": {
+    "open": [
+      "figures",
+      "light",
+      "motion",
+      "timing",
+      "focal",
+      "plain",
+      "framing",
+      "sound",
+      "level"
+    ],
+    "spent": [],
+    "worked": {},
+    "kept": false,
+    "reopened": null
+  },
+  "gaps": {
+    "plain": {
+      "gap": 1.02,
+      "text": "region nha-tho-thap-doi: marks are 29.7 units, the reference 11.5: make the pattern's cell 0.4x",
+      "region": "the region nha-tho-thap-doi"
+    },
+    "framing": {
+      "gap": -0.24,
+      "text": "dead dark 8×8 blocks 15 % (anchor 14 %)"
+    },
+    "focal": {
+      "gap": 1.17,
+      "text": "edge density 18.5 vs 27.4 (thinnest in the centre: 8.3 vs 37.5)",
+      "region": "centre"
+    },
+    "light": {
+      "gap": 1.36,
+      "text": "region dinh-man-da-tre: shade covers 90.3 % of it, the reference 47.8 %: move the form's band cut (a round or ridged form), or turn the key toward it",
+      "region": "the region dinh-man-da-tre"
+    }
+  },
+  "value": {
+    "now": {
+      "dark": 20.86,
+      "p5": 9.1,
+      "p50": 35.4,
+      "p95": 77.4,
+      "edge": 18.45
+    },
+    "ref": {
+      "dark": 17.84,
+      "p5": 10.8,
+      "p50": 31.5,
+      "p95": 67.8,
+      "edge": 27.35
+    },
+    "against": "the photo generated/rain-neon-night-street",
+    "gated": true,
+    "off": true,
+    "washed": false,
+    "items": [
+      {
+        "id": "dark",
+        "now": 20.85648148148148,
+        "ref": 17.842345505617978,
+        "gap": -0.5776709997412547,
+        "region": "lower-centre",
+        "text": "dark share 20.9 % vs 17.8 % (most in the lower-centre: 37 % vs 11 %)"
+      },
+      {
+        "id": "p5",
+        "now": 9.1,
+        "ref": 10.8,
+        "gap": -0.7166666666666666,
+        "region": "lower-centre",
+        "text": "L p5 9 vs 11"
+      },
+      {
+        "id": "edge",
+        "now": 18.450297305123062,
+        "ref": 27.353036444353787,
+        "gap": 1.169835673720587,
+        "region": "centre",
+        "text": "edge density 18.5 vs 27.4 (thinnest in the centre: 8.3 vs 37.5)"
+      }
+    ]
+  },
+  "planes": null,
+  "planeHints": [],
+  "cover": null,
+  "palettes": null,
+  "rows": {
+    "repetition": {
+      "on": "final",
+      "cells": 46,
+      "share": 3.9,
+      "shapes": 306,
+      "rows": 100,
+      "ref": 0,
+      "limit": 14,
+      "gap": -1.01,
+      "planes": [],
+      "byRegion": [
+        {
+          "name": "upper-left",
+          "shapes": 45,
+          "repeated": 2,
+          "share": 4.4
+        },
+        {
+          "name": "upper-centre",
+          "shapes": 43,
+          "repeated": 1,
+          "share": 2.3
+        },
+        {
+          "name": "upper-right",
+          "shapes": 44,
+          "repeated": 3,
+          "share": 6.8
+        },
+        {
+          "name": "middle-left",
+          "shapes": 23,
+          "repeated": 1,
+          "share": 4.3
+        },
+        {
+          "name": "centre",
+          "shapes": 29,
+          "repeated": 2,
+          "share": 6.9
+        },
+        {
+          "name": "middle-right",
+          "shapes": 39,
+          "repeated": 3,
+          "share": 7.7
+        },
+        {
+          "name": "lower-left",
+          "shapes": 26,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "lower-centre",
+          "shapes": 24,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "lower-right",
+          "shapes": 33,
+          "repeated": 0,
+          "share": 0
+        }
+      ],
+      "items": [
+        {
+          "where": "the frame",
+          "share": 3.9,
+          "shapes": 306,
+          "rows": 100,
+          "gap": -1.01,
+          "text": "the frame: 4 % of its 306 shapes are one silhouette repeated 4 times or more, 100 % of them in rows on a shared baseline (reference 0 %)"
+        }
+      ]
+    },
+    "objects": {
+      "share": 4.6,
+      "ref": 0,
+      "offsets": 5,
+      "copies": 2,
+      "flagged": true,
+      "gap": 0.775,
+      "text": "4.6 % of the frame is a px-for-px copy of another part of it: the area at 60 %, 53 % (13 x 6 % of the frame) appears again 64, 0 units away: one object stamped. Build it from a recipe with its own seed per instance and vary the silhouette first",
+      "where": "the centre",
+      "groups": []
+    },
+    "regions": {
+      "plan": "/home/hatch/workspace/sai-gon-pixel-core/plan.json",
+      "against": "the photo generated/rain-neon-night-street",
+      "view": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "viewWhy": "the scene is one frame",
+      "n": 4,
+      "off": 4,
+      "sheet": "/home/hatch/workspace/sai-gon-pixel-core/shots/s6/rounds/r01/regions.png",
+      "rows": [
+        {
+          "name": "dinh-man-da-tre",
+          "shape": "dinh-doc-lap",
+          "ok": false,
+          "worst": "shadeShare",
+          "gap": 2.36,
+          "now": 90.3,
+          "ref": 47.8,
+          "hint": "shade covers 90.3 % of it, the reference 47.8 %: move the form's band cut (a round or ridged form), or turn the key toward it",
+          "box": [
+            0.033,
+            0.125,
+            0.293,
+            0.525
+          ]
+        },
+        {
+          "name": "nha-tho-thap-doi",
+          "shape": "nha-tho-duc-ba",
+          "ok": false,
+          "worst": "markSize",
+          "gap": 2.02,
+          "now": 29.7,
+          "ref": 11.5,
+          "hint": "marks are 29.7 units, the reference 11.5: make the pattern's cell 0.4x",
+          "box": [
+            0.457,
+            0.06,
+            0.187,
+            0.59
+          ]
+        },
+        {
+          "name": "buu-dien-vom",
+          "shape": "buu-dien",
+          "ok": false,
+          "worst": "shadeShare",
+          "gap": 1.33,
+          "now": 64.7,
+          "ref": 40.8,
+          "hint": "shade covers 64.7 % of it, the reference 40.8 %: move the form's band cut (a round or ridged form), or turn the key toward it",
+          "box": [
+            0.75,
+            0.178,
+            0.2,
+            0.474
+          ]
+        },
+        {
+          "name": "duong-via-he",
+          "shape": "street",
+          "ok": false,
+          "worst": "markSize",
+          "gap": 1.12,
+          "now": 19.1,
+          "ref": 11.3,
+          "hint": "marks are 19.1 units, the reference 11.3: make the pattern's cell 0.6x",
+          "box": [
+            0,
+            0.65,
+            1,
+            0.35
+          ]
+        }
+      ]
+    },
+    "layout": {
+      "dE": 20.65,
+      "offShare": 61.2,
+      "gap": 1.78,
+      "regions": [
+        {
+          "name": "upper-left",
+          "dE": 20.1,
+          "dL": 7.3,
+          "dC": 5.4,
+          "off": 66,
+          "now": "#515868",
+          "ref": "#3a3f6e",
+          "how": "lighter by 7, yellower"
+        },
+        {
+          "name": "upper-centre",
+          "dE": 27.3,
+          "dL": 19.1,
+          "dC": 7.6,
+          "off": 73,
+          "now": "#6d5d57",
+          "ref": "#222c4b",
+          "how": "lighter by 19, yellower"
+        },
+        {
+          "name": "upper-right",
+          "dE": 23.8,
+          "dL": 13.1,
+          "dC": 11.2,
+          "off": 81,
+          "now": "#725c4c",
+          "ref": "#353867",
+          "how": "lighter by 13, yellower"
+        },
+        {
+          "name": "middle-left",
+          "dE": 13.5,
+          "dL": -5.1,
+          "dC": 4.9,
+          "off": 28,
+          "now": "#352a35",
+          "ref": "#32385b",
+          "how": "darker by 5, yellower"
+        },
+        {
+          "name": "centre",
+          "dE": 25.8,
+          "dL": -13.9,
+          "dC": 6.2,
+          "off": 72,
+          "now": "#403435",
+          "ref": "#62557c",
+          "how": "darker by 14, yellower"
+        },
+        {
+          "name": "middle-right",
+          "dE": 15.4,
+          "dL": -0.9,
+          "dC": 7.5,
+          "off": 47,
+          "now": "#4a3e37",
+          "ref": "#4b3960",
+          "how": "yellower"
+        },
+        {
+          "name": "lower-left",
+          "dE": 17.8,
+          "dL": -1.1,
+          "dC": 5.7,
+          "off": 52,
+          "now": "#382d35",
+          "ref": "#2d3055",
+          "how": "yellower"
+        },
+        {
+          "name": "lower-centre",
+          "dE": 24,
+          "dL": -6.1,
+          "dC": 4.4,
+          "off": 73,
+          "now": "#383033",
+          "ref": "#443d5a",
+          "how": "darker by 6, yellower"
+        },
+        {
+          "name": "lower-right",
+          "dE": 18.8,
+          "dL": -1.7,
+          "dC": 5.8,
+          "off": 59,
+          "now": "#3f383a",
+          "ref": "#3f395d",
+          "how": "yellower"
+        }
+      ]
+    },
+    "farBand": null,
+    "mid": {
+      "now": 48.37422839506173,
+      "ref": 43.47612359550562,
+      "gap": -0.678,
+      "text": "mid values 48 % of the frame vs 43 %"
+    },
+    "keyMotion": null,
+    "mass": null,
+    "figureClip": null
+  },
+  "repeat": null,
+  "captureAt": 32,
+  "capture": {
+    "sec": null,
+    "estimate": false,
+    "fresh": null,
+    "file": null
+  },
+  "hud": false,
+  "anchor": {
+    "file": "/home/hatch/.agents/skills/pixelcore/assets/gallery/source/cave-haze-hanging-lantern.png",
+    "name": "source/cave-haze-hanging-lantern",
+    "why": "style anchor for your photo (the engine render closest to the photo's key; --style <name> picks another); the photo generated/rain-neon-night-street sets subject, layout and key",
+    "scale": "native px",
+    "width": 640,
+    "height": 360
+  },
+  "photo": "/home/hatch/.agents/skills/pixelcore/assets/gallery/generated/rain-neon-night-street.png",
+  "key": {
+    "file": "/home/hatch/.agents/skills/pixelcore/assets/gallery/generated/rain-neon-night-street.png",
+    "name": "generated/rain-neon-night-street"
+  },
+  "frame": {
+    "width": 480,
+    "height": 270
+  },
+  "zoom": {
+    "sheet": 1,
+    "crops": 4
+  },
+  "crops": [
+    {
+      "label": "now busy 1 @90,17",
+      "x": 90,
+      "y": 17,
+      "w": 60,
+      "h": 34,
+      "edges": 0.5107843137254902,
+      "lum": 0.4895134016579273,
+      "dark": 0,
+      "black": 0
+    },
+    {
+      "label": "now busy 2 @300,17",
+      "x": 300,
+      "y": 17,
+      "w": 60,
+      "h": 34,
+      "edges": 0.5063725490196078,
+      "lum": 0.4740902058926283,
+      "dark": 0,
+      "black": 0
+    },
+    {
+      "label": "now calm @150,85",
+      "x": 150,
+      "y": 85,
+      "w": 60,
+      "h": 34,
+      "edges": 0.041176470588235294,
+      "lum": 0.23806174070957828,
+      "dark": 0.03137254901960784,
+      "black": 0
+    }
+  ],
+  "anchorCrops": [
+    {
+      "label": "anchor busy 1",
+      "x": 150,
+      "y": 272,
+      "w": 60,
+      "h": 34,
+      "edges": 0.6524509803921569,
+      "lum": 0.3581167360694677,
+      "dark": 0.056862745098039215,
+      "black": 0
+    },
+    {
+      "label": "anchor busy 2",
+      "x": 60,
+      "y": 238,
+      "w": 60,
+      "h": 34,
+      "edges": 0.5892156862745098,
+      "lum": 0.4175446400638012,
+      "dark": 0.043627450980392155,
+      "black": 0
+    },
+    {
+      "label": "anchor calm",
+      "x": 210,
+      "y": 170,
+      "w": 60,
+      "h": 34,
+      "edges": 0.047058823529411764,
+      "lum": 0.3597281633054509,
+      "dark": 0,
+      "black": 0
+    },
+    {
+      "label": "anchor dark",
+      "x": 390,
+      "y": 289,
+      "w": 60,
+      "h": 34,
+      "edges": 0,
+      "lum": 0.08297035961466677,
+      "dark": 1,
+      "black": 0
+    }
+  ],
+  "boxes": [],
+  "figures": [],
+  "lightStats": null,
+  "lightRange": null,
+  "life": null,
+  "piloted": false,
+  "pageWarnings": [],
+  "numbers": {
+    "flat": {
+      "now": 20.91324200913242,
+      "anchor": 18.87296121299485,
+      "key": 4.683005407893223
+    },
+    "contrast": {
+      "now": 0.1480509638786316,
+      "anchor": 0.13346587121486664,
+      "key": 0.30323606729507446
+    },
+    "palette": {
+      "now": 110,
+      "anchor": 72,
+      "key": 20606
+    },
+    "planeDark": {
+      "now": 30.125,
+      "anchor": 34.75043402777778,
+      "key": 35.962078651685395
+    },
+    "planeMid": {
+      "now": 48.37422839506173,
+      "anchor": 44.255642361111114,
+      "key": 43.47612359550562
+    },
+    "planeLight": {
+      "now": 21.500771604938272,
+      "anchor": 20.99392361111111,
+      "key": 20.56179775280899
+    },
+    "lumP50": {
+      "now": 0.2301788181066513,
+      "anchor": 0.18411216139793396,
+      "key": 0.17770352959632874
+    },
+    "satP50": {
+      "now": 0.37974682450294495,
+      "anchor": 0.380952388048172,
+      "key": 0.5841584205627441
+    }
+  },
+  "sheet": "/home/hatch/workspace/sai-gon-pixel-core/shots/s6/rounds/r01/sheet.png",
+  "warnings": [
+    "--key night-wet ignored: your photo takes the key slot (it sets layout and key)",
+    "VALUE STRUCTURE off the photo generated/rain-neon-night-street: edge density 18.5 vs 27.4 (thinnest in the centre: 8.3 vs 37.5). It is the top lever until it closes.",
+    "OBJECTS — 4.6 % of the frame is a px-for-px copy of another part of it: the area at 60 %, 53 % (13 x 6 % of the frame) appears again 64, 0 units away: one object stamped. Build it from a recipe with its own seed per instance and vary the silhouette first (surfaces.md, recipes).",
+    "PLAN — plan.json has 57 problem(s), the first: invalid: version is undefined, this loader reads 1. All of them: refkit.mjs plan-check plan.json.",
+    "REGIONS — 4 of 4 named region(s) do not read as the reference's: dinh-man-da-tre (shade covers 90.3 % of it, the reference 47.8 %: move the form's band cut (a round or ridged form), or turn the key toward it); nha-tho-thap-doi (marks are 29.7 units, the reference 11.5: make the pattern's cell 0.4x); buu-dien-vom (shade covers 64.7 % of it, the reference 40.8 %: move the form's band cut (a round or ridged form), or turn the key toward it). A region can pass every whole-frame number and still be the wrong material: open shots/s6/rounds/r01/regions.png (each at 4x beside the reference's), say what each is made of, fix the worst first.",
+    "LAYOUT off the photo generated/rain-neon-night-street: layout dE 20.7, 61 % of the frame off the reference's colour: upper-centre dE 27 (lighter by 19, yellower; #6d5d57 vs #222c4b); centre dE 26 (darker by 14, yellower; #403435 vs #62557c); lower-centre dE 24 (darker by 6, yellower; #383033 vs #443d5a). The value structure can match while a region is the wrong colour: open the sheet at the regions named and repaint the largest field there toward the reference's colour and shapes."
+  ],
+  "notes": [
+    "the anchor is a photo: it is the reference for subject, layout and key (it takes the key slot), not for pixel handling. Measure it once: node $S/scripts/refkit.mjs palette ../../.agents/skills/pixelcore/assets/gallery/generated/rain-neon-night-street.png --n 24 --swatch ref/palette.png and refkit.mjs stats on it (references.md §1–2); read it into a plan with refkit.mjs plan (translate.md). A room or street seen in perspective: scenes.md §8.27."
+  ],
+  "next": [
+    "LOOK at shots/s6/rounds/r01/sheet.png and shots/s6/rounds/r01/regions.png (the plan's regions at 4x, 4 off), then: round.mjs --note \"…\" \"…\" \"…\" (the 3 biggest differences from the anchor, biggest first, each with where and its lever; they go under round 1 in shots/s6/LOG.md)",
+    "DO: big shapes and light first (process.md §4–5). First working version by min 14–18; then round.mjs --complete.",
+    "TIME: next round ~min 4; final capture from min 32 (time it once: record.mjs … --dry-estimate). Never wait for the clock: spare minutes go to the lever. OPEN: 6 warning(s) this round, first: --key night-wet ignored: your photo takes the key slot (it sets layout and key). CLOCK: started 02:40, read from /home/hatch/workspace/sai-gon-pixel-core/.t0."
+  ]
+}
