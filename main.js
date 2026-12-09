@@ -117,4 +117,6 @@ try {
   applySettings(app, bootStore.data.settings);
 } catch { /* setting hỏng: giữ mặc định high, game vẫn chạy */ }
 app.start();
+// Boot xong, frame đầu đã vẽ trong createApp: gỡ màn hình chờ.
+document.getElementById('boot')?.remove();
 canvas.focus();

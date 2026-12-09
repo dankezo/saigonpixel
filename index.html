@@ -13,16 +13,26 @@
     display: block; width: 100vw; height: 100vh; outline: none;
     image-rendering: pixelated; image-rendering: crisp-edges;
   }
-  #err { position: fixed; left: 8px; bottom: 8px; color: #e66; font: 12px/1.4 monospace; white-space: pre-wrap; }
+  #boot { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: #29366f; color: #ffe5af; font: 16px/1.5 monospace; text-align: center; }
+  #boot b { font-size: 28px; letter-spacing: 2px; }
+  #boot small { opacity: .75; font-size: 12px; }
+  #err { position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 20; background: rgba(0,0,0,.85); color: #ff8080; font: 14px/1.5 monospace; white-space: pre-wrap; padding: 10px; }
+  #err:empty { display: none; }
 </style>
 </head>
 <body>
+<div id="boot"><b>SÀI GÒN TOUR</b><span>Đang tải…</span><small>Nếu màn này đứng yên quá 10 giây, trình duyệt không chạy được game.</small><noscript><small>Cần bật JavaScript để chơi.</small></noscript></div>
 <canvas id="view" tabindex="0" aria-label="pixelcore view"></canvas>
 <pre id="err"></pre>
 <script>
   // WebGL2 missing or a startup error: say so on the page instead of a black screen.
-  addEventListener('error', (e) => { document.getElementById('err').textContent = String(e.message || e); });
-  addEventListener('unhandledrejection', (e) => { document.getElementById('err').textContent = String(e.reason && e.reason.stack || e.reason); });
+  // Hide the boot overlay so the message is visible.
+  function showErr(msg) {
+    var b = document.getElementById('boot'); if (b) b.style.display = 'none';
+    document.getElementById('err').textContent = 'Lỗi: ' + msg;
+  }
+  addEventListener('error', (e) => { showErr(String(e.message || e)); });
+  addEventListener('unhandledrejection', (e) => { showErr(String(e.reason && e.reason.stack || e.reason)); });
 </script>
 <script type="module" src="main.js"></script>
 </body>
