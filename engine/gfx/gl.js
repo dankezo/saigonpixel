@@ -147,6 +147,15 @@ void main() {
  * Compile + link a program. Throws with annotated source on error.
  * Uniforms are introspected so `set({u_name: value})` picks the right gl.uniform* call.
  * Texture uniforms: pass `{ tex: WebGLTexture, unit: n, target?: gl.TEXTURE_2D }`.
+ *
+ * LINK/COMPILE FALLBACK (black-screen net, Intel HD 4600 2026-12-10): some old D3D11 shader compilers
+ * fail to LINK a big program (empty info log) even though both shaders compile. A failed build must never
+ * black-screen the game, so on any build failure this retries once with a minimal fragment shader that
+ * redeclares the failed source's uniforms (so the caller's uniform code keeps working: uniforms the
+ * fallback does not use are optimised out and their sets are silently ignored) and samples its first
+ * sampler2D as flat albedo. If even that fails with the original vertex shader, it retries with the
+ * full-screen triangle vertex shader; only if that fails too does the original error throw. Every
+ * fallback is recorded (getShaderFallbacks() / window.__glFallback) and console.warned.
  * @param {WebGL2RenderingContext} gl
  * @param {string} vsSource
  * @param {string} fsSource
@@ -154,6 +163,89 @@ void main() {
  * @returns {Program}
  */
 export function createProgram(gl, vsSource, fsSource, name = 'program') {
+  try {
+    return buildProgram(gl, vsSource, fsSource, name);
+  } catch (err) {
+    const fbFs = fallbackFragmentSource(fsSource);
+    const short = shortError(err);
+    console.warn(`[gl] ${name}: full program failed to build (${short}); using degraded fallback shader (flat albedo, no lighting). The game keeps running.`);
+    recordFallback(name, short);
+    try {
+      return buildProgram(gl, vsSource, fbFs, name + '.fallback');
+    } catch {
+      try {
+        return buildProgram(gl, FULLSCREEN_VS, fbFs, name + '.fallback');
+      } catch {
+        throw err; // the original failure is the informative one
+      }
+    }
+  }
+}
+
+/** First line of an error, truncated: build errors carry the whole annotated source. */
+function shortError(/** @type {any} */ err) {
+  const s = String((err && err.message) || err || 'unknown error');
+  const first = s.split('\n')[0] || s;
+  return first.length > 200 ? first.slice(0, 200) + '…' : first;
+}
+
+/** Programs that fell back to the degraded shader this session: [{ name, error }]. */
+const FALLBACKS = [];
+/** @returns {Array<{ name: string, error: string }>} programs that fell back (copy). */
+export function getShaderFallbacks() { return FALLBACKS.slice(); }
+function recordFallback(name, error) {
+  FALLBACKS.push({ name, error });
+  try {
+    if (typeof window !== 'undefined') {
+      const w = /** @type {any} */ (window);
+      if (!Array.isArray(w.__glFallback)) w.__glFallback = [];
+      w.__glFallback.push({ name, error });
+    }
+  } catch { /* no DOM (Node tests): the list above is the record */ }
+}
+
+/**
+ * Minimal fragment shader derived from a failed source: its `#define`s + uniform declarations (so the
+ * caller can keep setting them by name) + its `out vec4` declarations (so MRT targets keep their shape),
+ * and a main() that samples the first sampler2D as flat colour — or a flat grey when there is none.
+ * No loops, no arrays read, one texture fetch: small enough to link on any D3D11 compiler.
+ * @param {string} fsSource
+ * @returns {string}
+ */
+export function fallbackFragmentSource(fsSource) {
+  const defines = [], uniforms = [], outs = [];
+  let firstSampler = null;
+  for (const raw of fsSource.split('\n')) {
+    const t = raw.trim();
+    if (t.startsWith('#define ')) { defines.push(t); continue; }
+    let m = /^uniform\s+(?:(?:highp|mediump|lowp)\s+)?(sampler2D|sampler2DArray|sampler3D|samplerCube|usampler2D|isampler2D|usampler3D|isampler3D|float|vec[234]|int|ivec[234]|uint|uvec[234]|mat[234]|bool|bvec[234])\s+([A-Za-z_][A-Za-z0-9_]*)(\s*\[[^\]]+\])?\s*;/.exec(t);
+    if (m) {
+      uniforms.push(`uniform ${m[1]} ${m[2]}${m[3] || ''};`);
+      if (!firstSampler && m[1] === 'sampler2D') firstSampler = m[2];
+      continue;
+    }
+    m = /^(?:layout\s*\(\s*location\s*=\s*(\d+)\s*\)\s*)?out\s+(vec4)\s+([A-Za-z_][A-Za-z0-9_]*)\s*;/.exec(t);
+    if (m) outs.push({ loc: m[1] == null ? null : Number(m[1]), name: m[3] });
+  }
+  if (outs.length === 0) outs.push({ loc: null, name: 'o' });
+  const outDecls = outs.map((o, i) => o.loc == null ? `out vec4 ${o.name};` : `layout(location = ${o.loc}) out vec4 ${o.name};`).join('\n');
+  const outWrites = outs.map((o, i) => i === 0
+    ? `${o.name} = vec4(c, 1.0);`
+    : `${o.name} = vec4(0.0);`).join('\n  ');
+  return `#version 300 es
+${defines.join('\n')}
+precision highp float;
+in vec2 v_uv;
+${uniforms.join('\n')}
+${outDecls}
+void main() {
+  vec3 c = ${firstSampler ? `texture(${firstSampler}, v_uv).rgb` : 'vec3(0.5)'};
+  ${outWrites}
+}`;
+}
+
+/** Compile + link + introspect. Throws with annotated source on error. */
+function buildProgram(gl, vsSource, fsSource, name) {
   const vs = compileShader(gl, gl.VERTEX_SHADER, vsSource, name + '.vs');
   const fs = compileShader(gl, gl.FRAGMENT_SHADER, fsSource, name + '.fs');
   const program = /** @type {WebGLProgram} */ (gl.createProgram());

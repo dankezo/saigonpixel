@@ -117,6 +117,16 @@ try {
   applySettings(app, bootStore.data.settings);
 } catch { /* setting hỏng: giữ mặc định high, game vẫn chạy */ }
 app.start();
+// A shader that fell back to the degraded path still boots the game; say so on the page (the boot
+// overlay is gone by now) so a flat-looking game is explained instead of looking broken.
+// (window.__glFallback is set by engine/gfx/gl.js createProgram when a program fails to build.)
+try {
+  const fb = /** @type {any} */ (window).__glFallback;
+  if (fb && fb.length) {
+    const el = document.getElementById('err');
+    if (el) el.textContent = 'Cảnh báo: shader ' + fb.map((f) => f.name).join(', ') + ' không chạy được trên GPU này, game đang chạy ở chế độ đơn giản (không có ánh sáng đầy đủ).';
+  }
+} catch { /* no DOM: ignore */ }
 // Boot xong, frame đầu đã vẽ trong createApp: gỡ màn hình chờ.
 document.getElementById('boot')?.remove();
 canvas.focus();

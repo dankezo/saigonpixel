@@ -1,7 +1,16 @@
 // @ts-check
 // Composite / shade pass → hdr (RGBA16F, or RGBA8 without float targets).
-// The maths lives in shaders/composite.glsl.js (documented there, including how sky pixels, the framing band and the
-// analytic point lights are treated).
+//
+// SPLIT 2026-12-10 (Intel HD 4600 black screen): the old single composite program failed to LINK on that
+// GPU's D3D11 compiler (empty info log). The pass is now TWO programs: the LIGHT pass
+// (shaders/light.glsl.js: ambient + sun + GI + point lights + materials → lit + key modelling / shade,
+// two HDR targets) and the AIR pass (shaders/air.glsl.js: sky + fog + shafts + area glow + rim → hdr).
+// The maths is unchanged — the two passes together compute exactly what the old composite computed —
+// only the seam moved: the point-light shadow march (the D3D-hostile loop nest) no longer shares a
+// program with the rim-plane loops, the area-glow loop, the shaft beam code or the sky levels, and the
+// march loop itself has no dynamic break or early return (light.glsl.js pointVis).
+// The maths lives in shaders/light.glsl.js + shaders/air.glsl.js (documented there, including how sky
+// pixels, the framing band and the analytic point lights are treated).
 //
 // Inputs beyond the textures: the resolved environment E (renderer.js resolveEnv). The point-light term reads the
 // frame's light list and the scene texture through E.ctx (the PassContext; set by resolveEnv when the renderer passes
@@ -18,7 +27,8 @@
 //   * arrival: a 'point' light new to the view (just switched on) reaches full strength over env.lights.arrive ticks.
 
 import { createProgram, createTarget, createTexture, hdrFormat, FULLSCREEN_VS } from '../gl.js';
-import { COMPOSITE_FS, MAX_POINTS, MAX_AREAS } from '../shaders/composite.glsl.js';
+import { LIGHT_FS, MAX_POINTS, MAX_AREAS } from '../shaders/light.glsl.js';
+import { AIR_FS } from '../shaders/air.glsl.js';
 import { MAX_CLS } from './gbuffer.js';
 import { MAT_MAX, materialBytes, materialVersion } from '../material.js';
 
@@ -53,19 +63,28 @@ export function createCompositePass(gl, caps, size) {
   const target = createTarget(gl, { width: W, height: H, attachments: [fmt] });
   /** second HDR target for debug views, so the frame's hdr stays intact for capture() */
   const scratch = createTarget(gl, { width: W, height: H, attachments: [fmt] });
-  const prog = createProgram(gl, FULLSCREEN_VS, COMPOSITE_FS, 'composite');
-  const L = prog.loc;
-  gl.useProgram(prog.program);
-  gl.uniform1i(L.u_albedo, 0);
-  gl.uniform1i(L.u_aux, 1);
-  gl.uniform1i(L.u_sunTex, 2);
-  gl.uniform1i(L.u_giTex, 3);
-  gl.uniform1i(L.u_shaftsTex, 4);
-  gl.uniform1i(L.u_giDir, 5);
-  gl.uniform1i(L.u_scene, 6);
-  gl.uniform1i(L.u_darkMap, 7);
-  gl.uniform1i(L.u_mat, 8);
-  gl.uniform1i(L.u_matTab, 9);
+  /** light pass target: [0] lit rgb + flag alpha (0 plain / 1 point-lit / 2 unlit), [1] key modelling rgb + baked shade */
+  const lightTarget = createTarget(gl, { width: W, height: H, attachments: [fmt, fmt] });
+  const lightProg = createProgram(gl, FULLSCREEN_VS, LIGHT_FS, 'composite.light');
+  const airProg = createProgram(gl, FULLSCREEN_VS, AIR_FS, 'composite.air');
+  const LL = lightProg.loc, AL = airProg.loc;
+  gl.useProgram(lightProg.program);
+  gl.uniform1i(LL.u_albedo, 0);
+  gl.uniform1i(LL.u_aux, 1);
+  gl.uniform1i(LL.u_sunTex, 2);
+  gl.uniform1i(LL.u_giTex, 3);
+  gl.uniform1i(LL.u_shaftsTex, 4);
+  gl.uniform1i(LL.u_giDir, 5);
+  gl.uniform1i(LL.u_scene, 6);
+  gl.uniform1i(LL.u_darkMap, 7);
+  gl.uniform1i(LL.u_mat, 8);
+  gl.uniform1i(LL.u_matTab, 9);
+  gl.useProgram(airProg.program);
+  gl.uniform1i(AL.u_lit, 0);
+  gl.uniform1i(AL.u_info, 1);
+  gl.uniform1i(AL.u_albedo, 2);
+  gl.uniform1i(AL.u_aux, 3);
+  gl.uniform1i(AL.u_shaftsTex, 4);
   // the material table (gfx/material.js) as a MAT_MAX × 2 texture, re-uploaded when a row is added
   const matBytes = new Uint8Array(MAT_MAX * 8), matK = new Float32Array(4), unlitU = new Float32Array(4);
   const matTab = createTexture(gl, { width: MAT_MAX, height: 2, data: materialBytes(matBytes) });
@@ -77,7 +96,10 @@ export function createCompositePass(gl, caps, size) {
     gl.bindTexture(gl.TEXTURE_2D, matTab);
     gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, MAT_MAX, 2, gl.RGBA, gl.UNSIGNED_BYTE, materialBytes(matBytes));
   };
-  gl.uniform2f(L.u_invBuf, 1 / W, 1 / H);
+  gl.useProgram(lightProg.program);
+  gl.uniform2f(LL.u_invBuf, 1 / W, 1 / H);
+  gl.useProgram(airProg.program);
+  gl.uniform2f(AL.u_invBuf, 1 / W, 1 / H);
   const gi4 = new Float32Array(4), fog2 = new Float32Array(4), frame = new Float32Array(4);
   const ptPos = new Float32Array(MAX_POINTS * 4), ptCol = new Float32Array(MAX_POINTS * 4), ptExt = new Float32Array(MAX_POINTS * 4), ptKey = new Float32Array(MAX_POINTS);
   // candidates of the frame before the soft budget (gatherPoints)
@@ -333,9 +355,10 @@ export function createCompositePass(gl, caps, size) {
      * @param {import('../gl.js').Target} [out] defaults to the hdr target
      */
     render(t, E, mode = 0, out = target) {
-      out.bind();
+      // ---- pass 1: light → lightTarget (lit + key modelling / baked shade)
+      lightTarget.bind();
       gl.disable(gl.BLEND);
-      gl.useProgram(prog.program);
+      gl.useProgram(lightProg.program);
       const nPts = gatherPoints(E);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t.gAlbedo);
       gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, t.gAux);
@@ -353,86 +376,129 @@ export function createCompositePass(gl, caps, size) {
       gl.activeTexture(gl.TEXTURE9); syncMaterials(); gl.bindTexture(gl.TEXTURE_2D, matTab);
       const mk = E.matK;
       matK[0] = gm && /** @type {any} */ (t).matOn ? 1 : 0; matK[1] = mk ? mk[1] : 0.6; matK[2] = mk ? mk[2] : 0.3; matK[3] = mk ? mk[3] : 0;
-      gl.uniform4fv(L.u_matK, matK);
+      gl.uniform4fv(LL.u_matK, matK);
       {
         // an unlit px keeps its albedo as the final tone: undo the grade the LUT pass will apply (as env.frame does)
         const g = E.grade, tint = E.tint, ex = Math.max(1e-3, g[0]);
         unlitU[0] = 1 / Math.max(1e-3, g[1]);
         unlitU[1] = 1 / (ex * Math.max(1e-3, tint[0])); unlitU[2] = 1 / (ex * Math.max(1e-3, tint[1])); unlitU[3] = 1 / (ex * Math.max(1e-3, tint[2]));
-        gl.uniform4fv(L.u_unlit, unlitU);
+        gl.uniform4fv(LL.u_unlit, unlitU);
       }
       if (mapOn) {
         const m = E.darkMap, tile = m.tile > 0 ? m.tile : 8;
         darkU[0] = E.darkU[0]; darkU[1] = E.darkU[1]; darkU[2] = E.darkU[2]; darkU[3] = 1;
         darkRect[0] = m.x; darkRect[1] = m.y; darkRect[2] = 1 / (m.cols * tile); darkRect[3] = 1 / (m.rows * tile);
-        gl.uniform4fv(L.u_darkRect, darkRect);
-        gl.uniform3fv(L.u_giSky, E.giSkyL);
+        gl.uniform4fv(LL.u_darkRect, darkRect);
+        gl.uniform3fv(LL.u_giSky, E.giSkyL);
       } else { darkU[0] = 0; darkU[1] = 0; darkU[2] = 1; darkU[3] = 0; }
-      gl.uniform4fv(L.u_dark, darkU);
-      gl.uniform4fv(L.u_ptDith, E.ptDith);
-      gl.uniform4fv(L.u_ptW, E.ptW);
-      gl.uniform4fv(L.u_poolQ, E.poolQ);
-      gl.uniform4fv(L.u_toe2, E.toe2);
-      gl.uniform4fv(L.u_ambL, E.ambL);
-      gl.uniform4fv(L.u_warm, E.warm);
-      // the well of the sky in flat levels: the sky pass's numbers (gbuffer.js), view = buffer − pad
-      const sl = E.skyLv;
-      if (sl[0] > 0.5) {
-        const vw = W - 2, vh = H - 2, ry = (sl[2] > 0 ? sl[2] : E.skyGlow[2]) * vh;
-        skyA[0] = E.skyTop[0]; skyA[1] = E.skyTop[1]; skyA[2] = E.skyTop[2]; skyA[3] = sl[0];
-        skyB[0] = E.skyBottom[0]; skyB[1] = E.skyBottom[1]; skyB[2] = E.skyBottom[2]; skyB[3] = sl[1];
-        skyG[0] = E.skyGlowColor[0]; skyG[1] = E.skyGlowColor[1]; skyG[2] = E.skyGlowColor[2]; skyG[3] = sl[3];
-        skyP[0] = E.skyGlow[0] * vw; skyP[1] = E.skyGlow[1] * vh; skyP[2] = 1 / Math.max(1, E.skyGlow[2] * vh); skyP[3] = 1 / Math.max(1, ry);
-        skyQ[0] = E.skyGlowPar || 0; skyQ[1] = E.skyGlowParY || 0; skyQ[2] = vh; skyQ[3] = 0;
-        gl.uniform4fv(L.u_skyB, skyB); gl.uniform4fv(L.u_skyG, skyG); gl.uniform4fv(L.u_skyP, skyP); gl.uniform4fv(L.u_skyQ, skyQ);
-        if (sl[3] > 0.5) gl.uniform3fv(L.u_skyRamp, E.skyRamp);
-      } else skyA[3] = 0;
-      gl.uniform4fv(L.u_skyA, skyA);
-      gl.uniform2f(L.u_camera, E.camI[0], E.camI[1]);
+      gl.uniform4fv(LL.u_dark, darkU);
+      gl.uniform4fv(LL.u_ptDith, E.ptDith);
+      gl.uniform4fv(LL.u_ptW, E.ptW);
+      gl.uniform4fv(LL.u_poolQ, E.poolQ);
+      gl.uniform4fv(LL.u_toe2, E.toe2);
+      gl.uniform4fv(LL.u_ambL, E.ambL);
+      gl.uniform4fv(LL.u_warm, E.warm);
+      gl.uniform2f(LL.u_camera, E.camI[0], E.camI[1]);
       // rigid background: scroll classes (gbuffer.js) — every term behind the play plane is evaluated in the
       // pixel's own layer space / at its home view; absent → one world class, nothing frozen
       const cls = E.cls;
       if (cls) {
-        gl.uniform1fv(L.u_clsZ, cls.z); gl.uniform1i(L.u_clsWorld, cls.world); gl.uniform1i(L.u_clsSky, cls.sky);
-        gl.uniform1i(L.u_clsCount, cls.count); gl.uniform2iv(L.u_clsScroll, cls.scroll); gl.uniform2fv(L.u_clsPar, cls.par);
-        gl.uniform2fv(L.u_camRange, cls.camRange); gl.uniform2fv(L.u_farPar, cls.farPar);
+        gl.uniform1fv(LL.u_clsZ, cls.z); gl.uniform1i(LL.u_clsWorld, cls.world); gl.uniform1i(LL.u_clsSky, cls.sky);
+        gl.uniform1i(LL.u_clsCount, cls.count); gl.uniform2iv(LL.u_clsScroll, cls.scroll); gl.uniform2fv(LL.u_clsPar, cls.par);
+        gl.uniform2fv(LL.u_camRange, cls.camRange);
       } else {
-        gl.uniform1fv(L.u_clsZ, D_CLSZ); gl.uniform1i(L.u_clsWorld, 0); gl.uniform1i(L.u_clsSky, -1); gl.uniform1i(L.u_clsCount, 1);
+        gl.uniform1fv(LL.u_clsZ, D_CLSZ); gl.uniform1i(LL.u_clsWorld, 0); gl.uniform1i(LL.u_clsSky, -1); gl.uniform1i(LL.u_clsCount, 1);
         clsScroll0[0] = E.camI[0] - 1; clsScroll0[1] = E.camI[1] - 1;
-        gl.uniform2iv(L.u_clsScroll, clsScroll0); gl.uniform2fv(L.u_clsPar, D_CLSPAR);
-        gl.uniform2fv(L.u_camRange, D_ZERO2); gl.uniform2fv(L.u_farPar, D_ONE2);
+        gl.uniform2iv(LL.u_clsScroll, clsScroll0); gl.uniform2fv(LL.u_clsPar, D_CLSPAR);
+        gl.uniform2fv(LL.u_camRange, D_ZERO2);
       }
       const frozen = !!(/** @type {any} */ (t).frozen) && !!cls && E.frz[2] > 0.5;
       frz[0] = frozen ? E.frz[0] : 0; frz[1] = frozen ? E.frz[1] : 0; frz[2] = frozen ? 1 : 0; frz[3] = 0;
-      gl.uniform4fv(L.u_frz, frz);
-      if (frozen) gl.uniform4fv(L.u_frzBand, E.frzBand);
-      gl.uniform1i(L.u_frzCls, frozen && E.frzOverlay && cls.far >= 0 ? cls.far : -1);
-      gl.uniform4fv(L.u_giFar, E.giFar);
-      gl.uniform3fv(L.u_ambNear, mapOn ? E.ambNear0 : E.ambNear);
-      gl.uniform3fv(L.u_ambFar, mapOn ? E.ambFar0 : E.ambFar);
-      gl.uniform3fv(L.u_sunColor, mapOn ? E.sunColor0 : E.sunColor);
+      gl.uniform4fv(LL.u_frz, frz);
+      if (frozen) gl.uniform4fv(LL.u_frzBand, E.frzBand);
+      gl.uniform1i(LL.u_frzCls, frozen && E.frzOverlay && cls.far >= 0 ? cls.far : -1);
+      gl.uniform4fv(LL.u_giFar, E.giFar);
+      gl.uniform3fv(LL.u_ambNear, mapOn ? E.ambNear0 : E.ambNear);
+      gl.uniform3fv(LL.u_ambFar, mapOn ? E.ambFar0 : E.ambFar);
+      gl.uniform3fv(LL.u_sunColor, mapOn ? E.sunColor0 : E.sunColor);
       // the same three for pixels behind the play plane: dimmed by the scene's constant darkness, not by env.dark
-      gl.uniform3fv(L.u_ambNearF, E.farAmbNear);
-      gl.uniform3fv(L.u_ambFarF, E.farAmbFar);
-      gl.uniform3fv(L.u_sunColorF, E.farSun);
-      gl.uniform4fv(L.u_sun, E.sun);
+      gl.uniform3fv(LL.u_ambNearF, E.farAmbNear);
+      gl.uniform3fv(LL.u_ambFarF, E.farAmbFar);
+      gl.uniform3fv(LL.u_sunColorF, E.farSun);
+      gl.uniform4fv(LL.u_sun, E.sun);
       // the GI normal term uses the pass's direction texture when there is one, else the fluence gradient
       gi4[0] = E.gi[0]; gi4[1] = E.gi[1]; gi4[2] = E.gi[2]; gi4[3] = t.giDir ? E.gi[3] : 0;
-      gl.uniform4fv(L.u_gi, gi4);
-      gl.uniform4fv(L.u_light, E.light);
-      gl.uniform3fv(L.u_fogNear, E.fogNear);
-      gl.uniform3fv(L.u_fogFar, E.fogFar);
-      gl.uniform4fv(L.u_fog, E.fog);
+      gl.uniform4fv(LL.u_gi, gi4);
+      gl.uniform4fv(LL.u_light, E.light);
+      gl.uniform4fv(LL.u_shaftQ, E.shaftQ);
+      gl.uniform4fv(LL.u_far, E.far);
+      gl.uniform4fv(LL.u_far2, E.far2);
+      gl.uniform4fv(LL.u_misc, E.misc);
+      gl.uniform1i(LL.u_ptCount, nPts);
+      gl.uniform4fv(LL.u_actor, E.actor);
+      gl.uniform4fv(LL.u_toe, E.toe);
+      const nAreas = Math.min(MAX_AREAS, E.areaCount | 0);
+      gl.uniform1i(LL.u_areaCount, nAreas);
+      if (nAreas > 0) { gl.uniform4fv(LL.u_area, E.area); gl.uniform4fv(LL.u_areaCol, E.areaCol); gl.uniform4fv(LL.u_areaK, E.areaK); gl.uniform3fv(LL.u_areaLv, E.areaLv); }
+      if (nPts > 0) {
+        gl.uniform4fv(LL.u_ptPos, ptPos);
+        gl.uniform4fv(LL.u_ptCol, ptCol);
+        gl.uniform4fv(LL.u_ptExt, ptExt);
+        gl.uniform3fv(LL.u_ptT, E.ptT);
+        const lv = E.ptV, k = E.pt[0];                   // step values × k
+        ptV[0] = lv[0] * k; ptV[1] = lv[1] * k; ptV[2] = lv[2] * k;
+        gl.uniform3fv(LL.u_ptV, ptV);
+        gl.uniform4fv(LL.u_ptOpt, E.ptOpt);
+        gl.uniform4fv(LL.u_ptQ, E.ptQ);
+        gl.uniform3fv(LL.u_ptNear, E.ptNear);
+        gl.uniform2fv(LL.u_ptN, E.ptN);
+      }
+      gl.uniform1f(LL.u_giRange, /** @type {any} */ (t).giRange | 0);   // GI pass RGBA8 fallback (sqrt-encoded)
+      gl.uniform1i(LL.u_mode, mode);
+      gl.bindVertexArray(null);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.activeTexture(gl.TEXTURE8); gl.bindTexture(gl.TEXTURE_2D, null);
+      gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, null);
+      gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D, null);
+
+      // ---- pass 2: air → out (sky / fog / shafts / area glow / rim)
+      out.bind();
+      gl.disable(gl.BLEND);
+      gl.useProgram(airProg.program);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, lightTarget.tex[0]);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, lightTarget.tex[1]);
+      gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, t.gAlbedo);
+      gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, t.gAux);
+      gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, t.shafts);
+      gl.uniform2f(AL.u_camera, E.camI[0], E.camI[1]);
+      if (cls) {
+        gl.uniform1fv(AL.u_clsZ, cls.z); gl.uniform1i(AL.u_clsWorld, cls.world); gl.uniform1i(AL.u_clsSky, cls.sky);
+        gl.uniform1i(AL.u_clsCount, cls.count); gl.uniform2iv(AL.u_clsScroll, cls.scroll); gl.uniform2fv(AL.u_clsPar, cls.par);
+        gl.uniform2fv(AL.u_camRange, cls.camRange); gl.uniform2fv(AL.u_farPar, cls.farPar);
+      } else {
+        gl.uniform1fv(AL.u_clsZ, D_CLSZ); gl.uniform1i(AL.u_clsWorld, 0); gl.uniform1i(AL.u_clsSky, -1); gl.uniform1i(AL.u_clsCount, 1);
+        gl.uniform2iv(AL.u_clsScroll, clsScroll0); gl.uniform2fv(AL.u_clsPar, D_CLSPAR);
+        gl.uniform2fv(AL.u_camRange, D_ZERO2); gl.uniform2fv(AL.u_farPar, D_ONE2);
+      }
+      gl.uniform4fv(AL.u_frz, frz);
+      if (frozen) gl.uniform4fv(AL.u_frzBand, E.frzBand);
+      gl.uniform1i(AL.u_frzCls, frozen && E.frzOverlay && cls.far >= 0 ? cls.far : -1);
+      gl.uniform4fv(AL.u_giFar, E.giFar);
+      gl.uniform4fv(AL.u_light, E.light);
+      gl.uniform3fv(AL.u_fogNear, E.fogNear);
+      gl.uniform3fv(AL.u_fogFar, E.fogFar);
+      gl.uniform4fv(AL.u_fog, E.fog);
       // height fog: world-anchored when env.fog.baseY is given, else anchored to the view bottom
       fog2[0] = E.fog2[0] === E.fog2[0] ? E.fog2[0] : E.camI[1] + (H - 2);
       fog2[1] = E.fog2[1]; fog2[2] = E.fog2[2]; fog2[3] = E.fog2[3];
-      gl.uniform4fv(L.u_fog2, fog2);
-      gl.uniform3fv(L.u_shaft, E.shaft);
-      gl.uniform4fv(L.u_shaftCol, E.shaftCol);
-      gl.uniform4fv(L.u_shaftQ, E.shaftQ);
-      gl.uniform4fv(L.u_far, E.far);
-      gl.uniform4fv(L.u_far2, E.far2);
-      gl.uniform4fv(L.u_misc, E.misc);
+      gl.uniform4fv(AL.u_fog2, fog2);
+      gl.uniform3fv(AL.u_shaft, E.shaft);
+      gl.uniform4fv(AL.u_shaftCol, E.shaftCol);
+      gl.uniform4fv(AL.u_shaftQ, E.shaftQ);
+      gl.uniform4fv(AL.u_far, E.far);
+      gl.uniform4fv(AL.u_far2, E.far2);
+      gl.uniform4fv(AL.u_misc, E.misc);
+      gl.uniform4fv(AL.u_toe2, E.toe2);
       // beam pattern of this frame, published by the shafts pass (ctx.shaftBeam); absent → threshold its output
       const sb = frozen ? E.frzBeam : E.ctx && E.ctx.shaftBeam;
       if (sb && sb[0] > 0.5) {
@@ -440,9 +506,9 @@ export function createCompositePass(gl, caps, size) {
         beamU[4] = sb[5]; beamU[5] = sb[6]; beamU[6] = sb[7]; beamU[7] = sb[8];
         beamU[8] = sb[9]; beamU[9] = sb[10]; beamU[10] = sb[11]; beamU[11] = sb[12];
       } else beamU[0] = 0;
-      gl.uniform4fv(L.u_beamA, beamA);
-      gl.uniform4fv(L.u_beamB, beamB);
-      gl.uniform4fv(L.u_beamC, beamC);
+      gl.uniform4fv(AL.u_beamA, beamA);
+      gl.uniform4fv(AL.u_beamB, beamB);
+      gl.uniform4fv(AL.u_beamC, beamC);
       // framing band (env.frame): the final tone is fixed, so undo the grade the LUT pass will apply
       // (exposure × tint → sRGB → contrast about 0.5; the shoulder is the identity this far down)
       const fr = E.frame;
@@ -454,48 +520,42 @@ export function createCompositePass(gl, caps, size) {
         }
         frame[3] = fr[3];                                  // the band's z (env.frame z, default Z_FRAME .18)
       } else frame[3] = 0;
-      gl.uniform4fv(L.u_frame, frame);
-      gl.uniform1i(L.u_ptCount, nPts);
-      gl.uniform4fv(L.u_actor, E.actor);
-      gl.uniform4fv(L.u_toe, E.toe);
-      const nAreas = Math.min(MAX_AREAS, E.areaCount | 0);
-      gl.uniform1i(L.u_areaCount, nAreas);
-      if (nAreas > 0) { gl.uniform4fv(L.u_area, E.area); gl.uniform4fv(L.u_areaCol, E.areaCol); gl.uniform4fv(L.u_areaK, E.areaK); gl.uniform3fv(L.u_areaLv, E.areaLv); }
+      gl.uniform4fv(AL.u_frame, frame);
+      gl.uniform1i(AL.u_areaCount, nAreas);
+      if (nAreas > 0) { gl.uniform4fv(AL.u_area, E.area); gl.uniform4fv(AL.u_areaCol, E.areaCol); gl.uniform4fv(AL.u_areaK, E.areaK); gl.uniform3fv(AL.u_areaLv, E.areaLv); }
       // env.rim (light from behind on silhouette edges) and env.fog.layers (a background band's own fog): off = zeros
-      gl.uniform4fv(L.u_rimCol, E.rimCol);
-      if (E.rimCol[3] > 0.5) { gl.uniform4fv(L.u_rim, E.rim); gl.uniform4fv(L.u_rimK, E.rimK); gl.uniform4fv(L.u_rimP, E.rimP); }
-      gl.uniform4fv(L.u_fogL, E.fogL);
-      gl.uniform4fv(L.u_fogLK, E.fogLK);
-      if (nPts > 0) {
-        gl.uniform4fv(L.u_ptPos, ptPos);
-        gl.uniform4fv(L.u_ptCol, ptCol);
-        gl.uniform4fv(L.u_ptExt, ptExt);
-        gl.uniform3fv(L.u_ptT, E.ptT);
-        const lv = E.ptV, k = E.pt[0];                   // step values × k
-        ptV[0] = lv[0] * k; ptV[1] = lv[1] * k; ptV[2] = lv[2] * k;
-        gl.uniform3fv(L.u_ptV, ptV);
-        gl.uniform4fv(L.u_ptOpt, E.ptOpt);
-        gl.uniform4fv(L.u_ptQ, E.ptQ);
-        gl.uniform3fv(L.u_ptNear, E.ptNear);
-        gl.uniform2fv(L.u_ptN, E.ptN);
-      }
-      gl.uniform1f(L.u_giRange, /** @type {any} */ (t).giRange | 0);   // GI pass RGBA8 fallback (sqrt-encoded)
-      gl.uniform1i(L.u_mode, mode);
+      gl.uniform4fv(AL.u_rimCol, E.rimCol);
+      if (E.rimCol[3] > 0.5) { gl.uniform4fv(AL.u_rim, E.rim); gl.uniform4fv(AL.u_rimK, E.rimK); gl.uniform4fv(AL.u_rimP, E.rimP); }
+      gl.uniform4fv(AL.u_fogL, E.fogL);
+      gl.uniform4fv(AL.u_fogLK, E.fogLK);
+      // the well of the sky in flat levels: the sky pass's numbers (gbuffer.js), view = buffer − pad
+      const sl = E.skyLv;
+      if (sl[0] > 0.5) {
+        const vw = W - 2, vh = H - 2, ry = (sl[2] > 0 ? sl[2] : E.skyGlow[2]) * vh;
+        skyA[0] = E.skyTop[0]; skyA[1] = E.skyTop[1]; skyA[2] = E.skyTop[2]; skyA[3] = sl[0];
+        skyB[0] = E.skyBottom[0]; skyB[1] = E.skyBottom[1]; skyB[2] = E.skyBottom[2]; skyB[3] = sl[1];
+        skyG[0] = E.skyGlowColor[0]; skyG[1] = E.skyGlowColor[1]; skyG[2] = E.skyGlowColor[2]; skyG[3] = sl[3];
+        skyP[0] = E.skyGlow[0] * vw; skyP[1] = E.skyGlow[1] * vh; skyP[2] = 1 / Math.max(1, E.skyGlow[2] * vh); skyP[3] = 1 / Math.max(1, ry);
+        skyQ[0] = E.skyGlowPar || 0; skyQ[1] = E.skyGlowParY || 0; skyQ[2] = vh; skyQ[3] = 0;
+        gl.uniform4fv(AL.u_skyB, skyB); gl.uniform4fv(AL.u_skyG, skyG); gl.uniform4fv(AL.u_skyP, skyP); gl.uniform4fv(AL.u_skyQ, skyQ);
+        if (sl[3] > 0.5) gl.uniform3fv(AL.u_skyRamp, E.skyRamp);
+      } else skyA[3] = 0;
+      gl.uniform4fv(AL.u_skyA, skyA);
+      gl.uniform1i(AL.u_mode, mode);
       gl.bindVertexArray(null);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      gl.activeTexture(gl.TEXTURE8); gl.bindTexture(gl.TEXTURE_2D, null);
-      gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, null);
-      gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D, null);
       gl.activeTexture(gl.TEXTURE0);
       return out.tex[0];
     },
     dispose() {
       target.dispose();
       scratch.dispose();
+      lightTarget.dispose();
       if (darkTex) gl.deleteTexture(darkTex);
       gl.deleteTexture(noDark);
       gl.deleteTexture(matTab);
-      gl.deleteProgram(prog.program);
+      gl.deleteProgram(lightProg.program);
+      gl.deleteProgram(airProg.program);
     },
   };
 }
